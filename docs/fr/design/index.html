@@ -855,7 +855,9 @@ pure procedure can still read nonlocal state.</p>
 mark eligible parameters <code class="docutils literal notranslate"><span class="pre">noalias</span></code>. It also distinguishes array data from
 compiler-managed descriptors and struct pointer fields using TBAA. Numeric
 and logical elements share one data class, so this metadata does not claim
-that two data arrays cannot overlap.</p>
+that two data arrays cannot overlap. <code class="docutils literal notranslate"><span class="pre">--fast-safe</span></code> runs the same
+optimizations and does not add this metadata, <code class="docutils literal notranslate"><span class="pre">nsw</span></code> on signed arithmetic, or
+fast-math <code class="docutils literal notranslate"><span class="pre">nnan</span></code>/<code class="docutils literal notranslate"><span class="pre">ninf</span></code>.</p>
 <p>For direct component accesses through nonpointer, non-TARGET CLASS variables,
 ASR storage facts distinguish inline numeric/logical components from elements
 of numeric/logical allocatable array components. These are sibling subclasses

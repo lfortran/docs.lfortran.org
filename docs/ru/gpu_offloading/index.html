@@ -2093,7 +2093,9 @@ it, and a device other than CUDA (Metal and HIP).</p>
 computes <code class="docutils literal notranslate"><span class="pre">1/sqrt(x)</span></code> as <code class="docutils literal notranslate"><span class="pre">rsqrt(x)</span></code>, one operation where a correctly rounded
 quotient of a correctly rounded root takes two long ones: an n-body
 force loop ran 16% faster on an H100. The result can differ from the exact
-one in the last bit, as host code under <code class="docutils literal notranslate"><span class="pre">--fast</span></code> can.</p>
+one in the last bit, as host code under <code class="docutils literal notranslate"><span class="pre">--fast</span></code> can. <code class="docutils literal notranslate"><span class="pre">--fast-safe</span></code> does not
+rewrite the quotient and does not pass <code class="docutils literal notranslate"><span class="pre">--use_fast_math</span></code> to the device
+compiler.</p>
 </section>
 <section id="packed-data-unrolling-by-the-divisor">
 <h3 id="packed-data-unrolling-by-the-divisor">Packed data: unrolling by the divisor<a class="headerlink" href="#packed-data-unrolling-by-the-divisor" title="Ссылка на этот заголовок">¶</a></h3>
