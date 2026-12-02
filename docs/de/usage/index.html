@@ -996,6 +996,26 @@ compilation options, output options, link options and so on.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">--cpp</span></code>, Enable C preprocessing</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-E</span></code>, Preprocess only; do not compile, assemble or link</p></li>
 </ul>
+<p>With <code class="docutils literal notranslate"><span class="pre">--cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">#line</span> <span class="pre">&lt;number&gt;</span> <span class="pre">["filename"]</span></code> and numeric line markers
+(<code class="docutils literal notranslate"><span class="pre">#</span> <span class="pre">&lt;number&gt;</span> <span class="pre">["filename"]</span></code>) set the logical location used by <code class="docutils literal notranslate"><span class="pre">__LINE__</span></code> and
+<code class="docutils literal notranslate"><span class="pre">__FILE__</span></code>. Numeric markers can also have flags after the filename. The number
+applies to the following source line; omitting the filename keeps the current
+logical name. Filename operands are C string literals: escapes such as <code class="docutils literal notranslate"><span class="pre">\056</span></code>
+and <code class="docutils literal notranslate"><span class="pre">\x2E</span></code> are decoded before updating the logical name. A decoded NUL terminates
+the logical filename. Whitespace between
+the line number and the opening filename quote is optional. C block comments
+separate directive tokens, but remain literal inside quoted filenames.
+Standard <code class="docutils literal notranslate"><span class="pre">#line</span></code> operands support macro expansion using C string-literal
+quoting, including escaped quotes; numeric-marker operands are not expanded.
+Builtins in continued directives retain their operand locations, including
+lines crossed by block comments.
+Newlines in logical filenames are re-escaped when emitting <code class="docutils literal notranslate"><span class="pre">__FILE__</span></code>.
+Generated filename strings remain single tokens during macro rescanning;
+macro-like text inside them is not expanded.
+These locations also apply inside macro expansions. An included file has its
+own logical location, and returning from it restores the including file’s
+location. Logical filenames do not change include search paths. This controls
+builtin macro values, not parser diagnostic remapping.</p>
 </section>
 <section id="other-inputs">
 <h3 id="other-inputs">Other inputs<a class="headerlink" href="#other-inputs" title="Link zu dieser Überschrift">¶</a></h3>

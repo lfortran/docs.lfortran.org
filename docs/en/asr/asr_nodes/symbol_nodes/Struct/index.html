@@ -719,7 +719,7 @@
     identifier* member_functions, abi abi, access access,
     bool is_packed, bool is_abstract, bool is_sequence,
     call_arg* initializers, expr? alignment, symbol? parent,
-    identifier* kind_params)
+    identifier* kind_params, symbol? kind_template)
 </pre></div>
 </div>
 </section>
@@ -777,6 +777,9 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">kind_params</span></code></p></td>
 <td><p>the names of the kind type parameters of the type.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind_template</span></code></p></td>
+<td><p>for a specialization of a type with kind type parameters, the type it was made from (whose own <code class="docutils literal notranslate"><span class="pre">kind_template</span></code> is <code class="docutils literal notranslate"><span class="pre">nil</span></code>); <code class="docutils literal notranslate"><span class="pre">nil</span></code> otherwise.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -794,6 +797,13 @@ holds the component types.</p>
 <p><code class="docutils literal notranslate"><span class="pre">members</span></code> is authoritative for layout. The symbol table is a mapping and says
 nothing about order, so a backend that walks components must walk <code class="docutils literal notranslate"><span class="pre">members</span></code> and
 look each name up, never iterate the symbol table.</p>
+<p>Kind type parameters are not represented in the types of entities: the
+frontend makes a separate Struct for each combination of kind type parameter
+values a type is used with, its specialization, whose <code class="docutils literal notranslate"><span class="pre">kind_params</span></code> are empty
+and whose Variables of the kind type parameters have the values. Its
+<code class="docutils literal notranslate"><span class="pre">kind_template</span></code> is the type it was made from, in the same symbol table, so
+that SAME_TYPE_AS and EXTENDS_TYPE_OF, which do not consider kind type
+parameters, can treat all the specializations of a type as one type.</p>
 <p>A component is read with
 <a class="reference internal" href="../../expression_nodes/StructInstanceMember/"><span class="doc std std-doc">StructInstanceMember</span></a> and a whole
 value is built with
@@ -899,6 +909,7 @@ value is built with
 <span class="w">              </span><span class="ss">:alignment</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">              </span><span class="ss">:parent</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">              </span><span class="ss">:kind_params</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">              </span><span class="ss">:kind_template</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">            </span><span class="p">)</span>
 <span class="w">          </span><span class="p">}</span>
 <span class="w">        </span><span class="p">)</span>
