@@ -1021,6 +1021,9 @@ builtin macro values, not parser diagnostic remapping.</p>
 <h3 id="other-inputs">Other inputs<a class="headerlink" href="#other-inputs" title="Enlazar permanentemente con este título">¶</a></h3>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">-D</span> <span class="pre">&lt;macro&gt;=&lt;value&gt;</span></code> Define a macro (or 1 if <value> omitted)</value></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-U</span> <span class="pre">&lt;macro&gt;</span></code> Undefine a macro, including a predefined one such as
+<code class="docutils literal notranslate"><span class="pre">__LFORTRAN__</span></code>; <code class="docutils literal notranslate"><span class="pre">-D</span></code> and <code class="docutils literal notranslate"><span class="pre">-U</span></code> options apply in command line order, so
+<code class="docutils literal notranslate"><span class="pre">-DX</span> <span class="pre">-UX</span></code> leaves <code class="docutils literal notranslate"><span class="pre">X</span></code> undefined and <code class="docutils literal notranslate"><span class="pre">-UX</span> <span class="pre">-DX</span></code> defines it</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-I</span> <span class="pre">&lt;value&gt;</span></code>, Include path for <code class="docutils literal notranslate"><span class="pre">include</span></code> statements</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">&lt;value&gt;</span></code>, Library path for shared libraries</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;value&gt;</span></code>, Link library naming a linkable shared library</p></li>
