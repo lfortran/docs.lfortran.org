@@ -757,10 +757,10 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Public</span></code> or <code class="docutils literal notranslate"><span class="pre">Private</span></code>, from the module's access specification.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">deterministic</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> when the procedure returns the same result for the same arguments. Reserved for optimizations that need to duplicate or eliminate calls.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> when the procedure returns the same result and outputs for the same arguments: no reads or writes of mutable non-local, module, host-associated, <code class="docutils literal notranslate"><span class="pre">Save</span></code>, <code class="docutils literal notranslate"><span class="pre">Threadprivate</span></code>, or <code class="docutils literal notranslate"><span class="pre">CommonBlock</span></code> state, no I/O, no <code class="docutils literal notranslate"><span class="pre">Stop</span></code>/<code class="docutils literal notranslate"><span class="pre">ErrorStop</span></code>, no <code class="docutils literal notranslate"><span class="pre">Allocate</span></code>/<code class="docutils literal notranslate"><span class="pre">Deallocate</span></code>, and no non-deterministic or impure calls.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">side_effect_free</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> when a call has no effect other than its result. Reserved for the same optimizations.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">true</span></code> when a call has no observable effects outside its return value and non-<code class="docutils literal notranslate"><span class="pre">Intent(In)</span></code> dummy arguments: no writes to mutable non-local, <code class="docutils literal notranslate"><span class="pre">Save</span></code>, <code class="docutils literal notranslate"><span class="pre">Threadprivate</span></code>, or <code class="docutils literal notranslate"><span class="pre">CommonBlock</span></code> state, no I/O, no <code class="docutils literal notranslate"><span class="pre">Stop</span></code>/<code class="docutils literal notranslate"><span class="pre">ErrorStop</span></code>, no <code class="docutils literal notranslate"><span class="pre">Allocate</span></code>/<code class="docutils literal notranslate"><span class="pre">Deallocate</span></code>, and no impure calls.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">module_file</span></code></p></td>
 <td><p>the module file the procedure was loaded from, when it was; <code class="docutils literal notranslate"><span class="pre">nil</span></code> otherwise.</p></td>
@@ -807,9 +807,15 @@ appends the lengths of the actuals to every call. Afterwards ASR verification
 requires every such dummy to have its hidden dummy and every call to pass it.
 <code class="docutils literal notranslate"><span class="pre">ASRUtils::is_string_dummy_with_hidden_length()</span></code> says which dummies these are;
 a code generator passes them as their data pointer alone.</p>
-<p><code class="docutils literal notranslate"><span class="pre">deterministic</span></code> and <code class="docutils literal notranslate"><span class="pre">side_effect_free</span></code> are declarations about the procedure,
-not consequences of its body. A frontend that cannot prove them must leave
-them <code class="docutils literal notranslate"><span class="pre">false</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">deterministic</span></code> and <code class="docutils literal notranslate"><span class="pre">side_effect_free</span></code> are computed by the frontend during
+AST-to-ASR translation (including fixed-point propagation across direct calls)
+and carried across module boundaries in <code class="docutils literal notranslate"><span class="pre">.mod</span></code> files. For interfaces, external
+procedures, or any procedure whose body cannot be proved to satisfy these
+properties, the frontend must leave <code class="docutils literal notranslate"><span class="pre">deterministic</span></code> as <code class="docutils literal notranslate"><span class="pre">false</span></code> (and
+<code class="docutils literal notranslate"><span class="pre">side_effect_free</span></code> as <code class="docutils literal notranslate"><span class="pre">false</span></code> unless declared <code class="docutils literal notranslate"><span class="pre">pure</span></code>/<code class="docutils literal notranslate"><span class="pre">elemental</span></code>). ASR
+verification enforces that <code class="docutils literal notranslate"><span class="pre">Implementation</span></code> procedures with <code class="docutils literal notranslate"><span class="pre">deterministic</span></code> or
+<code class="docutils literal notranslate"><span class="pre">side_effect_free</span></code> set do not contain contradicting persistent storage, I/O,
+<code class="docutils literal notranslate"><span class="pre">Stop</span></code>, or forbidden non-local accesses.</p>
 <p>Only a kernel may own <code class="docutils literal notranslate"><span class="pre">gpu</span></code> metadata. It is produced after shared array and
 procedure lowering, before host launch expansion. Runtime workspace extents
 are expressions over the original kernel arguments; the host evaluates each
