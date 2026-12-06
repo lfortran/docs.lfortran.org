@@ -748,6 +748,14 @@ options, and after editing a generator input (<code class="docutils literal notr
 <code class="docutils literal notranslate"><span class="pre">grammar/AST.asdl</span></code>, <code class="docutils literal notranslate"><span class="pre">src/lfortran/parser/parser.yy</span></code>, the <code class="docutils literal notranslate"><span class="pre">.re</span></code> tokenizers,
 <code class="docutils literal notranslate"><span class="pre">src/libasr/wasm_instructions.txt</span></code>, the generator scripts or
 <code class="docutils literal notranslate"><span class="pre">src/server/generator/</span></code>); <code class="docutils literal notranslate"><span class="pre">rebuild</span></code> would compile stale generated sources.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">build-release</span></code> and <code class="docutils literal notranslate"><span class="pre">rebuild-release</span></code> to build in Release mode (with LSP
+enabled) into a separate <code class="docutils literal notranslate"><span class="pre">build/&lt;environment&gt;-release</span></code> directory and install
+into <code class="docutils literal notranslate"><span class="pre">inst/</span></code>:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>build-release<span class="w"> </span>&gt;<span class="w"> </span>build-release.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+./inst/bin/lfortran<span class="w"> </span>--version
+pixi<span class="w"> </span>run<span class="w"> </span>rebuild-release<span class="w"> </span>&gt;<span class="w"> </span>build-release.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+</pre></div>
+</div>
 <p>Select another environment explicitly to keep multiple configurations:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>llvm22<span class="w"> </span>build
 pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>llvm22<span class="w"> </span>start<span class="w"> </span>--version
