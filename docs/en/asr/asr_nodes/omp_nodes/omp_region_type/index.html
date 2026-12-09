@@ -757,6 +757,7 @@
     | DistributeParallelDo
     | Target
     | TargetData
+    | OMPFlush
 </pre></div>
 </div>
 </section>
@@ -831,6 +832,9 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TargetData</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">target</span> <span class="pre">data</span></code>: map data to a device for the body, without running it there.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">OMPFlush</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">flush</span></code>: make the thread’s temporary view of memory consistent with memory. The body is empty.</p></td>
 </tr>
 </tbody>
 </table>
