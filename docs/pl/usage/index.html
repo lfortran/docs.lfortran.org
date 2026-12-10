@@ -288,6 +288,8 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#rules" class="md-nav__link">Rules</a>
         </li>
+        <li class="md-nav__item"><a href="#inferred-loop-indices" class="md-nav__link">Inferred loop indices</a>
+        </li>
         <li class="md-nav__item"><a href="#guidance" class="md-nav__link">Guidance</a>
         </li>
         <li class="md-nav__item"><a href="#infer-mode" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--infer</span></code> mode</a>
@@ -669,6 +671,8 @@
               <ul class="md-nav__list">
         <li class="md-nav__item"><a href="#rules" class="md-nav__link">Rules</a>
         </li>
+        <li class="md-nav__item"><a href="#inferred-loop-indices" class="md-nav__link">Inferred loop indices</a>
+        </li>
         <li class="md-nav__item"><a href="#guidance" class="md-nav__link">Guidance</a>
         </li>
         <li class="md-nav__item"><a href="#infer-mode" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--infer</span></code> mode</a>
@@ -814,6 +818,31 @@ and the compiler emits a warning on each use to make this clear. The
 scalars; fixed-size arrays when dimensions are compile-time constants;
 derived types via structure constructors or typed expressions.
 The inferred kind matches the expression (<code class="docutils literal notranslate"><span class="pre">3.14d0</span></code> produces <code class="docutils literal notranslate"><span class="pre">real(8)</span></code>).</p>
+</section>
+<section id="inferred-loop-indices">
+<h4 id="inferred-loop-indices">Inferred loop indices<a class="headerlink" href="#inferred-loop-indices" title="Stały odnośnik do tego nagłówka">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">:=</span></code> can also declare a <code class="docutils literal notranslate"><span class="pre">DO</span></code> control variable from the scalar integer
+initial bound, preserving its kind:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="kt">real</span><span class="w"> </span><span class="kd">::</span><span class="w"> </span><span class="n">arr</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="k">do </span><span class="n">i</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span>
+<span class="w">    </span><span class="n">tmp</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>
+<span class="w">    </span><span class="n">arr</span><span class="p">(</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tmp</span>
+<span class="k">end do</span>
+</pre></div>
+</div>
+<p>As with an ordinary local <code class="docutils literal notranslate"><span class="pre">:=</span></code> declaration, <code class="docutils literal notranslate"><span class="pre">i</span></code> and <code class="docutils literal notranslate"><span class="pre">tmp</span></code> belong to the
+containing procedure, main program, or explicit <code class="docutils literal notranslate"><span class="pre">BLOCK</span></code>, not a new implicit
+loop scope. They cannot redeclare a local name; the assignments execute on
+each applicable iteration. Bounds and an optional step otherwise use ordinary
+<code class="docutils literal notranslate"><span class="pre">DO</span></code> semantics, including evaluating the initial bound only once.</p>
+<p>An array constructor can infer its own implied-<code class="docutils literal notranslate"><span class="pre">DO</span></code> index:</p>
+<div class="highlight-fortran notranslate"><div class="highlight"><pre><span></span><span class="n">arr</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="p">[(</span><span class="kt">real</span><span class="p">(</span><span class="n">i</span><span class="p">),</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="p">:</span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">)]</span>
+</pre></div>
+</div>
+<p>Here <code class="docutils literal notranslate"><span class="pre">i</span></code> is local to the implied-<code class="docutils literal notranslate"><span class="pre">DO</span></code>, like a Fortran array-constructor
+index. It does not declare or modify an enclosing <code class="docutils literal notranslate"><span class="pre">i</span></code>. Nested implied loops
+must use distinct index names. Both forms retain <code class="docutils literal notranslate"><span class="pre">:=</span></code> in the AST and source
+output, but lower to ordinary typed ASR loops; backends do not infer types.</p>
 </section>
 <section id="guidance">
 <h4 id="guidance">Guidance<a class="headerlink" href="#guidance" title="Stały odnośnik do tego nagłówka">¶</a></h4>
