@@ -708,7 +708,7 @@
 <h2 id="declaration">Declaration<a class="headerlink" href="#declaration" title="このヘッドラインへのパーマリンク">¶</a></h2>
 <section id="syntax">
 <h3 id="syntax">Syntax<a class="headerlink" href="#syntax" title="このヘッドラインへのパーマリンク">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rank_stmt = RankExpr(expr rank, stmt* body)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>rank_stmt = RankExpr(expr rank, stmt* body) | RankStar(stmt* body)
 </pre></div>
 </div>
 </section>
@@ -723,7 +723,7 @@
 </section>
 <section id="description">
 <h2 id="description">Description<a class="headerlink" href="#description" title="このヘッドラインへのパーマリンク">¶</a></h2>
-<p>There is one constructor, <strong>RankExpr</strong>:</p>
+<p><strong>RankExpr</strong> is a <code class="docutils literal notranslate"><span class="pre">rank</span> <span class="pre">(n)</span></code> branch:</p>
 <table>
 <thead>
 <tr class="row-odd"><th class="head"><p>Argument</p></th>
@@ -740,7 +740,23 @@
 </tbody>
 </table>
 <p>Inside the branch the assumed-rank selector has that rank, so it can be
-indexed and sectioned.</p>
+indexed and sectioned. It never matches an assumed-size selector.</p>
+<p><strong>RankStar</strong> is a <code class="docutils literal notranslate"><span class="pre">rank</span> <span class="pre">(*)</span></code> branch:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Argument</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code></p></td>
+<td><p>the statements of the branch.</p></td>
+</tr>
+</tbody>
+</table>
+<p>It matches an assumed-size selector, whose descriptor has the extent -1 in
+its last dimension, and is tested before every <strong>RankExpr</strong>. Inside the
+branch the selector is a rank-one assumed-size array.</p>
 </section>
 <section id="examples">
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="このヘッドラインへのパーマリンク">¶</a></h2>

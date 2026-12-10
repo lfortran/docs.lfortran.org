@@ -274,6 +274,8 @@
         </li>
         <li class="md-nav__item"><a href="#run-integration-tests" class="md-nav__link">Run integration tests</a>
         </li>
+        <li class="md-nav__item"><a href="#run-coarray-programs-on-multiple-images" class="md-nav__link">Run coarray programs on multiple images</a>
+        </li>
         <li class="md-nav__item"><a href="#speed-up-integration-tests-on-macos" class="md-nav__link">Speed up integration tests on macOS</a>
         </li>
         <li class="md-nav__item"><a href="#ci-coverage" class="md-nav__link">CI coverage</a><nav class="md-nav">
@@ -630,6 +632,8 @@
         </li>
         <li class="md-nav__item"><a href="#run-integration-tests" class="md-nav__link">Run integration tests</a>
         </li>
+        <li class="md-nav__item"><a href="#run-coarray-programs-on-multiple-images" class="md-nav__link">Run coarray programs on multiple images</a>
+        </li>
         <li class="md-nav__item"><a href="#speed-up-integration-tests-on-macos" class="md-nav__link">Speed up integration tests on macOS</a>
         </li>
         <li class="md-nav__item"><a href="#ci-coverage" class="md-nav__link">CI coverage</a><nav class="md-nav">
@@ -852,6 +856,33 @@ pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span
 <p>Additional backends and modes use the same Pixi task, for example <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">c</span></code>,
 <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">llvm_omp</span></code>, or <code class="docutils literal notranslate"><span class="pre">-f</span></code> for fast mode. Use <code class="docutils literal notranslate"><span class="pre">-e</span> <span class="pre">&lt;environment&gt;</span></code> consistently for
 another Pixi build; reference tests and updates always use <code class="docutils literal notranslate"><span class="pre">llvm11</span></code>.</p>
+</section>
+<section id="run-coarray-programs-on-multiple-images">
+<h3 id="run-coarray-programs-on-multiple-images">Run coarray programs on multiple images<a class="headerlink" href="#run-coarray-programs-on-multiple-images" title="Link zu dieser Überschrift">¶</a></h3>
+<p>On Linux and macOS, <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> programs link with the
+<a class="reference external" href="https://github.com/BerkeleyLab/caffeine">Caffeine</a> runtime. Build it once
+with the selected configuration’s LFortran, then compile and run a program
+on several images:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>llvm11<span class="w"> </span>caffeine<span class="w"> </span>&gt;<span class="w"> </span>caffeine.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
+pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>llvm11<span class="w"> </span>caf_run<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>integration_tests/coarrays_54.f90<span class="w"> </span>--coarray<span class="o">=</span><span class="nb">true</span>
+pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>llvm11<span class="w"> </span>caf_run<span class="w"> </span>integration_tests/coarrays_02.f90<span class="w"> </span>--coarray<span class="o">=</span><span class="nb">false</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">caffeine</span></code> installs Caffeine, at the commit <code class="docutils literal notranslate"><span class="pre">ci/test_caffeine.sh</span></code> tests, into
+<code class="docutils literal notranslate"><span class="pre">build/&lt;environment&gt;/caffeine</span></code> and does nothing if it is already installed;
+<code class="docutils literal notranslate"><span class="pre">caffeine</span> <span class="pre">--force</span></code> rebuilds it, e.g. after changes to the compiler that might
+impact the Fortran code in Caffeine. A rebuild re-uses the GASNet already
+installed there. Other arguments are passed to Caffeine’s <code class="docutils literal notranslate"><span class="pre">install.sh</span></code>, for
+example <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">caffeine</span> <span class="pre">--force</span> <span class="pre">--verbose</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">caf_run</span> <span class="pre">[-n</span> <span class="pre">images]</span> <span class="pre">file.f90</span> <span class="pre">[lfortran</span> <span class="pre">args...]</span></code> passes the arguments after
+the source file, such as extra source files and <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> or
+<code class="docutils literal notranslate"><span class="pre">--coarray=false</span></code>, to LFortran. With <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> it links Caffeine and
+GASNet and runs the program with <code class="docutils literal notranslate"><span class="pre">gasnetrun_smp</span></code> on <code class="docutils literal notranslate"><span class="pre">-n</span></code> images (default
+<code class="docutils literal notranslate"><span class="pre">$CAF_IMAGES</span></code>, or 2). Without it, or with <code class="docutils literal notranslate"><span class="pre">--coarray=false</span></code>, LFortran compiles
+coarrays for a single image and the program runs directly; <code class="docutils literal notranslate"><span class="pre">-n</span></code> must then be</p>
+<ol class="arabic simple">
+<li><p>Executables are written to <code class="docutils literal notranslate"><span class="pre">build/&lt;environment&gt;/caffeine/run</span></code>.</p></li>
+</ol>
 </section>
 <section id="speed-up-integration-tests-on-macos">
 <h3 id="speed-up-integration-tests-on-macos">Speed up integration tests on macOS<a class="headerlink" href="#speed-up-integration-tests-on-macos" title="Link zu dieser Überschrift">¶</a></h3>
