@@ -675,7 +675,7 @@ turn such a bug into a test. The short version, on Linux or macOS:</p>
 The build runs on every push to <code class="docutils literal notranslate"><span class="pre">main</span></code>, release tags, and explicitly requested
 Exhaustive checks (a manual dispatch, for example on a PR branch in a fork).
 Deployment runs only on pushes to <code class="docutils literal notranslate"><span class="pre">main</span></code>. Ordinary PRs
-run Quick checks instead; they still build and test the standalone WASM compiler.
+run Quick checks instead; the standalone WASM compiler build (<code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">LFortran</span> <span class="pre">to</span> <span class="pre">WASM</span></code>) also runs in Exhaustive checks.
 The full jobs run the same scripts the pixi tasks below wrap:</p>
 <table>
 <thead>

@@ -878,7 +878,7 @@ Exhaustive never runs on PRs.</p>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">quick</span></code></p></td>
 <td><p>Quick on every event</p></td>
-<td><p>Linux 7/11/23</p></td>
+<td><p>Linux 11</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">exhaustive</span></code></p></td>
 <td><p>Exhaustive on every event</p></td>
@@ -886,10 +886,10 @@ Exhaustive never runs on PRs.</p>
 </tr>
 </tbody>
 </table>
-<p>Full LLVM-WASM, no-LLVM and MLIR suites belong directly to Quick on every event.
-They are not declared in Exhaustive or its shared compiler workflow, so there
-are no duplicate or skipped Exhaustive copies of these jobs.</p>
-<p>To build and test the MLIR backend locally with the MLIR release that Quick
+<p>Full LLVM-WASM, no-LLVM, MLIR, and <code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">LFortran</span> <span class="pre">to</span> <span class="pre">WASM</span></code> suites belong to
+Exhaustive so PR queues stay fast while <code class="docutils literal notranslate"><span class="pre">main</span></code> and release tags retain full
+coverage.</p>
+<p>To build and test the MLIR backend locally with the MLIR release that Exhaustive
 uses:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>mlir<span class="w"> </span>build<span class="w"> </span>-DWITH_MLIR<span class="o">=</span>yes
 pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span>mlir<span class="w"> </span>integration_tests<span class="w"> </span>-b<span class="w"> </span>mlir<span class="w"> </span>-j8<span class="w"> </span>&gt;<span class="w"> </span>mlir.log<span class="w"> </span><span class="m">2</span>&gt;<span class="p">&amp;</span><span class="m">1</span>
@@ -939,28 +939,22 @@ diagnostic and standard-library hardening flags, including <code class="docutils
 <code class="docutils literal notranslate"><span class="pre">WITH_INTERNAL_ALLOC_CHECK=yes</span></code>. Splitting the modes across two
 jobs reduces the critical path without sampling those suites or adding
 another dependent job/queue.</p>
-<p>The Linux/LLVM 11 platform build retains full reference coverage, platform smoke tests,
-and the full GFortran, C/C++, Fortran, direct-WASM and OpenMP
-backend suites, plus the CUDA-on-CPU smoke check. Linux/LLVM 21 Debug runs the
-full CUDA-on-CPU suite once, along with normal/fast smoke coverage, and
-Linux/LLVM 7/23 Release provide additional smoke coverage. macOS/LLVM 11 keeps
-platform smoke coverage and
-the Metal and CUDA-on-CPU smoke checks. The full Metal suite runs in
-Exhaustive’s macOS platform job. Windows keeps its native Release
-build and supported compile/link/run checks. Caffeine/coarrays run on the
-LLVM 11 Debug compatibility compiler. The standalone compiler-to-WASM build is also retained;
-its native phase is Quick’s Linux GCC Release build, so it uses <code class="docutils literal notranslate"><span class="pre">-Werror</span></code>
-with the LSP and runtime-stacktrace options of Exhaustive’s <code class="docutils literal notranslate"><span class="pre">Check</span> <span class="pre">Release</span> <span class="pre">build</span></code>. This catches warnings that only appear with <code class="docutils literal notranslate"><span class="pre">NDEBUG</span></code>, such as a
-variable used only in an assertion, before they break main.</p>
+<p>The Linux/LLVM 11 platform build retains platform smoke tests and the full
+GFortran, C/C++, direct-WASM, OpenMP, Lean, and LSP checks (reference tests
+run once in <code class="docutils literal notranslate"><span class="pre">Compiler</span> <span class="pre">compatibility</span> <span class="pre">/</span> <span class="pre">Test</span> <span class="pre">LLVM</span> <span class="pre">11</span></code>). Linux/LLVM 21 Debug
+runs full separate-compilation and leak-detection modes, normal/fast smoke
+coverage, and the CI policy/grammar/history checks. Caffeine/coarrays run on
+the LLVM 11 Debug compatibility compiler.</p>
 <p>Exhaustive runs the full compatibility suites on every LLVM version except
 11 and 19, which run the application catalog instead, as does macOS LLVM 22;
-every compatibility job runs Caffeine/coarrays. Three supplemental platform builds also run full normal/fast suites on Linux
-LLVM 11/21 Debug and full normal/reference suites on macOS LLVM 11 Debug.
-These retain the full platform coverage that used to run only in main’s Quick.
+every compatibility job runs Caffeine/coarrays. Four platform builds in
+Exhaustive run full normal/fast suites on Linux LLVM 11/21 Debug (plus the
+Fortran backend on LLVM 11 and full CUDA-on-CPU on LLVM 21), full
+normal/reference/CLI/LSP/Metal coverage on macOS LLVM 11 Debug, and the
+Windows LLVM 11 Release build and compile/link/run checks.
 Quick and Exhaustive share <code class="docutils literal notranslate"><span class="pre">.github/actions/build-platform</span></code> so these compiler
-configurations cannot drift. The macOS supplemental job runs the full Metal
-suite; the supplemental jobs do not rerun Quick’s CUDA-on-CPU,
-alternate-backend or descriptor-mode suites. Linux references stay in Quick.</p>
+configurations cannot drift. Exhaustive also runs the LLVM-WASM (WASI and
+Emscripten), no-LLVM, MLIR, and <code class="docutils literal notranslate"><span class="pre">Build</span> <span class="pre">LFortran</span> <span class="pre">to</span> <span class="pre">WASM</span></code> jobs.</p>
 <p>All native compatibility profiles enable runtime-stacktrace support, including
 the LLVM 11/19 and macOS application compilers. Caffeine removes LFortran
 <code class="docutils literal notranslate"><span class="pre">-g</span></code> from its defaults and GASNet linker flags; its <code class="docutils literal notranslate"><span class="pre">--enable-debug</span></code> build does
@@ -1030,29 +1024,20 @@ a new copy. After every Quick or Exhaustive run on <code class="docutils literal
 newest copy of each key, keeping the total under the limit. This leaves room
 for a 1.5 GB ccache per platform build (<code class="docutils literal notranslate"><span class="pre">max-size:</span> <span class="pre">1500M</span></code> in
 <code class="docutils literal notranslate"><span class="pre">.github/actions/build-platform</span></code>); the action’s 500 MB default is smaller than
-one Debug build, so ccache evicted objects it still needed. Quick’s <code class="docutils literal notranslate"><span class="pre">Build</span></code>
-and Exhaustive’s <code class="docutils literal notranslate"><span class="pre">platform</span></code> jobs build the same platform compilers with the
-same cache keys, so only Quick saves them (<code class="docutils literal notranslate"><span class="pre">save-cache:</span> <span class="pre">'false'</span></code> in
-Exhaustive). When both saved, each <code class="docutils literal notranslate"><span class="pre">main</span></code> push added a second copy of every
-platform cache before the prune ran, which pushed the total over 10 GB and
-evicted other jobs” caches.</p>
+one Debug build, so ccache evicted objects it still needed. Quick’s <code class="docutils literal notranslate"><span class="pre">Build</span></code> and Exhaustive’s <code class="docutils literal notranslate"><span class="pre">platform</span></code> jobs build the same Linux platform
+compilers with the same cache keys, so only Quick saves the Linux caches
+(<code class="docutils literal notranslate"><span class="pre">save-cache:</span> <span class="pre">'false'</span></code> on Ubuntu in Exhaustive). Exhaustive is the only
+workflow that builds macOS and Windows, so it saves those caches. When both
+saved the Linux caches, each <code class="docutils literal notranslate"><span class="pre">main</span></code> push added a second copy before the prune
+ran, which pushed the total over 10 GB and evicted other jobs” caches.</p>
 </section>
 <section id="required-checks">
 <h4 id="required-checks">Required checks<a class="headerlink" href="#required-checks" title="Link permanente para este título">¶</a></h4>
-<p>The <code class="docutils literal notranslate"><span class="pre">main</span></code> ruleset requires these twelve Quick checks directly, bound to the
+<p>The <code class="docutils literal notranslate"><span class="pre">main</span></code> ruleset requires these three Quick checks directly, bound to the
 GitHub Actions app (app ID <code class="docutils literal notranslate"><span class="pre">15368</span></code>). There is no aggregate status job.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LFortran CI (OS=macos-latest, LLVM=11)
-LFortran CI (OS=ubuntu-latest, LLVM=11)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>LFortran CI (OS=ubuntu-latest, LLVM=11)
 LFortran CI (OS=ubuntu-latest, LLVM=21)
-LFortran CI (OS=windows-2025, LLVM=11)
-Build LFortran to WASM
-Compiler compatibility / Test LLVM 7 (ubuntu-latest)
 Compiler compatibility / Test LLVM 11 (ubuntu-latest)
-Compiler compatibility / Test LLVM 23 (ubuntu-latest)
-Compiler compatibility / Test LLVM 19 WASM (ubuntu-latest)
-Compiler compatibility / Test LLVM 19 WASM Emscripten (ubuntu-latest)
-Compiler compatibility / Test without LLVM Backend
-Compiler compatibility / Test MLIR backend
 </pre></div>
 </div>
 <p>Keep these job names stable. When a required Quick job is renamed or added,
