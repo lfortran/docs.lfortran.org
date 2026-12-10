@@ -760,7 +760,7 @@
 <h2 id="declaration">Declaration<a class="headerlink" href="#declaration" title="Link zu dieser Überschrift">¶</a></h2>
 <section id="syntax">
 <h3 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Link zu dieser Überschrift">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>storage_type = Default | Save | Parameter | Threadprivate | ResultArgument | HostAssociated
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>storage_type = Default | Save | Parameter | Threadprivate | ResultArgument | HostAssociated | TemporaryValue
 </pre></div>
 </div>
 </section>
@@ -790,6 +790,9 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">HostAssociated</span></code></p></td>
 <td><p>no storage of its own: the variable of the host that its <code class="docutils literal notranslate"><span class="pre">symbolic_value</span></code> designates.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TemporaryValue</span></code></p></td>
+<td><p>local compiler storage holding a copy of a value rather than a Fortran variable; its owned memory is freed without calling <code class="docutils literal notranslate"><span class="pre">FINAL</span></code> subroutines.</p></td>
 </tr>
 </tbody>
 </table>
@@ -829,6 +832,14 @@ it may have a type otherwise allowed only for a dummy argument. Nothing
 allocates, initializes, finalizes or deallocates it: the host owns the
 storage. The verifier requires such a variable to be a local variable of a
 procedure, without a <code class="docutils literal notranslate"><span class="pre">value</span></code>, and not a dummy argument.</p>
+<p><code class="docutils literal notranslate"><span class="pre">TemporaryValue</span></code> is given to a compiler-generated local temporary that holds a
+copy of a value rather than a Fortran variable of its own, such as the
+parenthesized value <code class="docutils literal notranslate"><span class="pre">(x2)</span></code> passed to a defined assignment (F2023 15.4.3.4.3).
+Its lifetime is that of <code class="docutils literal notranslate"><span class="pre">Default</span></code> storage, and deallocation and scope exit free
+the memory it owns (including allocatable components and dynamic-type storage)
+without invoking user <code class="docutils literal notranslate"><span class="pre">FINAL</span></code> subroutines (F2018 7.5.6.3). The verifier
+requires it to be a plain local variable without an initializer, common block,
+or codimensions.</p>
 </section>
 <section id="see-also">
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Link zu dieser Überschrift">¶</a></h2>
