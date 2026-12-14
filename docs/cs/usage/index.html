@@ -1201,7 +1201,11 @@ for module-only source files, retaining <code class="docutils literal notranslat
 variable is set. This does not change the C++ compiler used for generated C++.</p>
 <p>The LLVM backend links Linux and macOS executables itself, with LLD built
 into the <code class="docutils literal notranslate"><span class="pre">lfortran</span></code> binary. On Linux it locates the C runtime (startup
-objects, dynamic linker, libc and libgcc); on macOS it links against
+objects, dynamic linker, libc and libgcc). For GCC and startup objects it
+checks <code class="docutils literal notranslate"><span class="pre">CONDA_PREFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code>, parents of absolute <code class="docutils literal notranslate"><span class="pre">bin</span></code> directories on
+<code class="docutils literal notranslate"><span class="pre">PATH</span></code>, <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code>, then <code class="docutils literal notranslate"><span class="pre">/usr</span></code>. As a last resort it checks the prefix
+of the installed <code class="docutils literal notranslate"><span class="pre">bin/lfortran</span></code> executable, following symlinks. The
+development files must already be present. On macOS it links against
 <code class="docutils literal notranslate"><span class="pre">libSystem</span></code> from the SDK in <code class="docutils literal notranslate"><span class="pre">SDKROOT</span></code> or the one <code class="docutils literal notranslate"><span class="pre">xcrun</span></code> selects, for the
 release in <code class="docutils literal notranslate"><span class="pre">MACOSX_DEPLOYMENT_TARGET</span></code>. When that variable is unset, the
 minimum is the macOS version implied by the target triple, which is the
