@@ -743,6 +743,10 @@ holds into declarations.</p>
 <code class="docutils literal notranslate"><span class="pre">__lfortran_evaluate_&lt;N&gt;_program</span></code> and called from the evaluator; without that,
 the program would be compiled and never run, and the cell would silently
 produce no output.</p>
+<p>A trailing <code class="docutils literal notranslate"><span class="pre">end</span></code>, <code class="docutils literal notranslate"><span class="pre">end</span> <span class="pre">program</span></code> or <code class="docutils literal notranslate"><span class="pre">endprogram</span></code> can also finish a cell of
+loose statements, such as <code class="docutils literal notranslate"><span class="pre">print</span> <span class="pre">*,huge(1.0);</span> <span class="pre">end</span></code>. The session stays open.
+If <code class="docutils literal notranslate"><span class="pre">end</span></code> or <code class="docutils literal notranslate"><span class="pre">endprogram</span></code> is a variable declared in this or an earlier cell,
+the bare name still evaluates to its value.</p>
 </section>
 <section id="tests">
 <h2 id="tests">Tests<a class="headerlink" href="#tests" title="Link permanente para este título">¶</a></h2>
