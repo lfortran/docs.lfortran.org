@@ -1200,12 +1200,55 @@ such as Pixi. Use <code class="docutils literal notranslate"><span class="pre">L
 for module-only source files, retaining <code class="docutils literal notranslate"><span class="pre">cc</span></code> as the default when neither
 variable is set. This does not change the C++ compiler used for generated C++.</p>
 <p>The LLVM backend links Linux and macOS executables itself, with LLD built
-into the <code class="docutils literal notranslate"><span class="pre">lfortran</span></code> binary. On Linux it locates the C runtime (startup
-objects, dynamic linker, libc and libgcc). For GCC and startup objects it
-checks <code class="docutils literal notranslate"><span class="pre">CONDA_PREFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code>, parents of absolute <code class="docutils literal notranslate"><span class="pre">bin</span></code> directories on
-<code class="docutils literal notranslate"><span class="pre">PATH</span></code>, <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code>, then <code class="docutils literal notranslate"><span class="pre">/usr</span></code>. As a last resort it checks the prefix
-of the installed <code class="docutils literal notranslate"><span class="pre">bin/lfortran</span></code> executable, following symlinks. The
-development files must already be present. On macOS it links against
+into the <code class="docutils literal notranslate"><span class="pre">lfortran</span></code> binary. On Linux, the default link (<code class="docutils literal notranslate"><span class="pre">--linker-crt=gcc</span></code>)
+locates a GCC toolchain and C runtime startup objects. To opt into
+self-sufficient dynamic linking without GCC or development sysroots, pass
+<code class="docutils literal notranslate"><span class="pre">--linker-crt=lfortran</span></code>, which uses LFortran’s startup code, LLVM compiler-rt
+and the host <code class="docutils literal notranslate"><span class="pre">libc.so.6</span></code> and <code class="docutils literal notranslate"><span class="pre">libm.so.6</span></code>. Pixi supplies compiler-rt at build
+time. Its builtins are linked statically, so running the resulting program
+does not require a compiler-rt installation. For single and double complex
+division, LFortran uses a wider division when the target provides enough
+exponent range. Extended and binary128 complex division track the exponents
+of intermediate products separately to avoid overflow.
+For mixed-language programs that need GCC-specific helpers such as
+<code class="docutils literal notranslate"><span class="pre">__morestack</span></code>, the default linker also searches a matching <code class="docutils literal notranslate"><span class="pre">libgcc.a</span></code> after
+compiler-rt if one is installed.</p>
+<p>For default dynamic links, LLD searches user library directories, including
+those passed with <code class="docutils literal notranslate"><span class="pre">-Wl,-L</span></code>, before the system directories. If a development
+file such as <code class="docutils literal notranslate"><span class="pre">librt.so</span></code> or <code class="docutils literal notranslate"><span class="pre">librt.a</span></code> is missing, the linker scripts in
+<code class="docutils literal notranslate"><span class="pre">crt/host-libs/</span></code> beside the LFortran runtime resolve <code class="docutils literal notranslate"><span class="pre">-lrt</span></code> to the installed
+<code class="docutils literal notranslate"><span class="pre">librt.so.1</span></code>. This also works for library requests in linker scripts and
+forwarded linker flags. The scripts have stable paths so linker dependency
+files remain valid for incremental builds.</p>
+<p>Legacy <code class="docutils literal notranslate"><span class="pre">.init</span></code> and <code class="docutils literal notranslate"><span class="pre">.fini</span></code> code runs as with the system C startup files on
+x86_64, AArch64 and ppc64le; RISC-V glibc does not use legacy
+<code class="docutils literal notranslate"><span class="pre">DT_INIT</span></code>/<code class="docutils literal notranslate"><span class="pre">DT_FINI</span></code> by default. An executable’s explicit
+<code class="docutils literal notranslate"><span class="pre">-Wl,--init=setup</span></code> selects <code class="docutils literal notranslate"><span class="pre">setup</span></code> instead of <code class="docutils literal notranslate"><span class="pre">_init</span></code>, including for PIE
+links. LFortran’s <code class="docutils literal notranslate"><span class="pre">crt1.o</span></code> also supplies glibc’s
+<code class="docutils literal notranslate"><span class="pre">__data_start</span></code> and weak <code class="docutils literal notranslate"><span class="pre">data_start</span></code> symbols. The bundled CRT objects and
+nonshared fallback archive remain native objects even when the compiler itself
+is built with IPO/LTO.
+For dynamic and static links using compiler-rt with LLD 10 through 15,
+LFortran supplies a compatible <code class="docutils literal notranslate"><span class="pre">crtbegin</span></code> object that lets the unwinder
+use the ELF frame header. This avoids a frame relocation bug in those LLD versions.</p>
+<p>Packagers can set <code class="docutils literal notranslate"><span class="pre">-DLFORTRAN_COMPILER_RT_DIR=&lt;directory&gt;</span></code> at CMake
+configuration time to bundle <code class="docutils literal notranslate"><span class="pre">clang_rt.crtbegin.o</span></code>, <code class="docutils literal notranslate"><span class="pre">clang_rt.crtend.o</span></code>
+and <code class="docutils literal notranslate"><span class="pre">libclang_rt.builtins.a</span></code> with LFortran. Architecture suffixes such as
+<code class="docutils literal notranslate"><span class="pre">-x86_64</span></code> are accepted. The linker first checks <code class="docutils literal notranslate"><span class="pre">crt/</span></code> beside the LFortran
+runtime libraries. It also searches <code class="docutils literal notranslate"><span class="pre">lib/lfortran/crt</span></code> and Clang resource
+directories under the executable’s prefix, <code class="docutils literal notranslate"><span class="pre">CONDA_PREFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code>, prefixes
+on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code> and <code class="docutils literal notranslate"><span class="pre">/usr</span></code>. It uses a complete set from one directory
+or falls back to the GCC toolchain. Default static links require GCC startup
+files, static libc and an unwinder.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">--linker-crt=gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">--linker-crt=compiler-rt</span></code> to select that runtime
+explicitly with system C startup files. When searching prefixes for GCC or
+Clang resource directories, the driver checks <code class="docutils literal notranslate"><span class="pre">CONDA_PREFIX</span></code>, <code class="docutils literal notranslate"><span class="pre">PREFIX</span></code>,
+parents of absolute <code class="docutils literal notranslate"><span class="pre">bin</span></code> directories on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>, <code class="docutils literal notranslate"><span class="pre">/usr/local</span></code>, <code class="docutils literal notranslate"><span class="pre">/usr</span></code>, and
+finally the prefix of the installed <code class="docutils literal notranslate"><span class="pre">bin/lfortran</span></code> executable (following
+symlinks). <code class="docutils literal notranslate"><span class="pre">--sysroot=&lt;dir&gt;</span></code> selects a target C runtime. The GCC libraries
+are taken from the sysroot’s own <code class="docutils literal notranslate"><span class="pre">usr/lib/gcc</span></code> or <code class="docutils literal notranslate"><span class="pre">lib/gcc</span></code>, or else from a
+GCC installation beside it. These options require the built-in Linux ELF linker.</p>
+<p>On macOS it links against
 <code class="docutils literal notranslate"><span class="pre">libSystem</span></code> from the SDK in <code class="docutils literal notranslate"><span class="pre">SDKROOT</span></code> or the one <code class="docutils literal notranslate"><span class="pre">xcrun</span></code> selects, for the
 release in <code class="docutils literal notranslate"><span class="pre">MACOSX_DEPLOYMENT_TARGET</span></code>. When that variable is unset, the
 minimum is the macOS version implied by the target triple, which is the
