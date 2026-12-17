@@ -782,7 +782,7 @@
 <td><p>a named constant. Its <code class="docutils literal notranslate"><span class="pre">value</span></code> is required and is substituted wherever the name is used, so it needs no storage at all.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Threadprivate</span></code></p></td>
-<td><p>a module variable with a separate persistent instance for each thread.</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">save</span></code> attribute with a separate persistent instance for each thread.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Association</span></code></p></td>
 <td><p>a scalar construct-local data alias, bound once by <code class="docutils literal notranslate"><span class="pre">Associate</span></code>; owns no payload or wrapper storage.</p></td>
@@ -810,10 +810,18 @@
 folded <code class="docutils literal notranslate"><span class="pre">value</span></code>: a named constant with no value could not be used in a constant
 expression.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Threadprivate</span></code> represents an OpenMP <code class="docutils literal notranslate"><span class="pre">threadprivate</span></code> directive processed with
-<code class="docutils literal notranslate"><span class="pre">--openmp</span></code>. Currently, only module variables are supported. It replaces the <code class="docutils literal notranslate"><span class="pre">Save</span></code> marker while
-retaining the module variable’s lifetime and declaration initializer, and
-is preserved in module files. LLVM emits thread-local globals, including
-imported declarations. The C and C++ backends report this storage as unsupported.</p>
+<code class="docutils literal notranslate"><span class="pre">--openmp</span></code>. It is given to a module variable, a variable of a main program or
+a variable with the <code class="docutils literal notranslate"><span class="pre">save</span></code> attribute (from a SAVE attribute or statement, or
+implied by its initialization in a declaration or a DATA statement), once the
+specification part of its scoping unit has been processed. It replaces the <code class="docutils literal notranslate"><span class="pre">Save</span></code> marker while retaining the variable’s
+lifetime and declaration initializer, and is preserved in module files. The
+<code class="docutils literal notranslate"><span class="pre">openmp</span></code> pass moves such a variable of a procedure, a BLOCK or a main program
+into the translation unit as a private global, so that the procedures it
+outlines from parallel regions refer to it directly. LLVM emits thread-local
+globals, including imported declarations. The C and C++ backends report this
+storage as unsupported. A common block is threadprivate through the storage
+of its <a class="reference internal" href="../../symbol_nodes/CommonBlock/"><span class="doc std std-doc">CommonBlock</span></a> view, while its variables
+keep <code class="docutils literal notranslate"><span class="pre">Default</span></code> or <code class="docutils literal notranslate"><span class="pre">Save</span></code> storage.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Association</span></code> separates the reference representation of a SELECT TYPE associate
 name from source POINTER and ALLOCATABLE attributes. Its type has neither
 qualifier; <code class="docutils literal notranslate"><span class="pre">intent=In</span></code> records a nondefinable selector and <code class="docutils literal notranslate"><span class="pre">target_attr</span></code> records

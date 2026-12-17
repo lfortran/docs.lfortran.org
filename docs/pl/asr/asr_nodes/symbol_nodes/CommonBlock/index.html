@@ -753,7 +753,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">Source</span></code>, or <code class="docutils literal notranslate"><span class="pre">BindC</span></code> for a block with the <code class="docutils literal notranslate"><span class="pre">bind(c)</span></code> attribute.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">storage</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">Save</span></code> when the unit gives the block the save attribute, <code class="docutils literal notranslate"><span class="pre">Default</span></code> otherwise.</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Threadprivate</span></code> when an OpenMP <code class="docutils literal notranslate"><span class="pre">threadprivate</span></code> directive of the unit names the block, <code class="docutils literal notranslate"><span class="pre">Save</span></code> when the unit gives the block the save attribute, <code class="docutils literal notranslate"><span class="pre">Default</span></code> otherwise.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">role</span></code></p></td>
 <td><p>how the view provides the storage of the block; see <a class="reference internal" href="../../enum_nodes/common_block_role/"><span class="doc std std-doc">common_block_role</span></a>.</p></td>
@@ -790,6 +790,12 @@ that uses the module and also declares the block has a view of its own. A
 module file stores the views of the module like any other symbol, so a unit
 compiled later sees the layout the module was compiled with, whatever other
 units have declared since.</p>
+<p>A <code class="docutils literal notranslate"><span class="pre">Threadprivate</span></code> view gives each thread its own copy of the storage of the
+block: a backend makes the global of its <code class="docutils literal notranslate"><span class="pre">link_name</span></code> thread-local. OpenMP
+requires every unit that declares the block to name it in a <code class="docutils literal notranslate"><span class="pre">threadprivate</span></code>
+directive too. The <code class="docutils literal notranslate"><span class="pre">openmp</span></code> pass moves such a view of a procedure or a main
+program, with its variables, into the translation unit, so that the
+procedures it outlines from parallel regions refer to them directly.</p>
 <p>In interactive use, the first cell that declares a block defines its storage.
 A later cell refers to that storage through an <code class="docutils literal notranslate"><span class="pre">External</span></code> view, which cannot
 make the block larger or give it initial values.</p>
