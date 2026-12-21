@@ -321,6 +321,10 @@
         <li class="md-nav__item"><a href="#compiler-binary-outputs" class="md-nav__link">Compiler binary outputs</a>
         </li>
         <li class="md-nav__item"><a href="#compiler-debugging" class="md-nav__link">Compiler debugging</a>
+        </li>
+        <li class="md-nav__item"><a href="#warnings" class="md-nav__link">Warnings</a>
+        </li>
+        <li class="md-nav__item"><a href="#migrating-from-older-options" class="md-nav__link">Migrating from older options</a>
         </li></ul>
             </nav>
         </li>
@@ -704,6 +708,10 @@
         <li class="md-nav__item"><a href="#compiler-binary-outputs" class="md-nav__link">Compiler binary outputs</a>
         </li>
         <li class="md-nav__item"><a href="#compiler-debugging" class="md-nav__link">Compiler debugging</a>
+        </li>
+        <li class="md-nav__item"><a href="#warnings" class="md-nav__link">Warnings</a>
+        </li>
+        <li class="md-nav__item"><a href="#migrating-from-older-options" class="md-nav__link">Migrating from older options</a>
         </li></ul>
             </nav>
         </li>
@@ -1017,7 +1025,7 @@ compilation options, output options, link options and so on.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--fixed-form</span></code>, Parse the file assuming Fortran 66 format (6 spaces)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--fixed-form-infer</span></code>, Use heuristics to infer if a file is in fixed form</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-ffixed-line-length-&lt;n&gt;</span></code>, Ignore text after column <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;</span></code> (at least 7, default 72) of fixed-form lines; <code class="docutils literal notranslate"><span class="pre">-ffixed-line-length-none</span></code> (or <code class="docutils literal notranslate"><span class="pre">-ffixed-line-length-0</span></code>) uses the whole line</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--fixed-line-length=&lt;n&gt;</span></code>, Ignore text after column <code class="docutils literal notranslate"><span class="pre">&lt;n&gt;</span></code> (at least 7, default 72) of fixed-form lines; <code class="docutils literal notranslate"><span class="pre">--fixed-line-length=none</span></code> (or <code class="docutils literal notranslate"><span class="pre">--fixed-line-length=0</span></code>) uses the whole line. It does not select fixed form</p></li>
 </ul>
 </section>
 <section id="source-code-processing">
@@ -1057,27 +1065,32 @@ builtin macro values, not parser diagnostic remapping.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">-I</span> <span class="pre">&lt;value&gt;</span></code>, Include path for <code class="docutils literal notranslate"><span class="pre">include</span></code> statements</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-L</span> <span class="pre">&lt;value&gt;</span></code>, Library path for shared libraries</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-l</span> <span class="pre">&lt;value&gt;</span></code>, Link library naming a linkable shared library</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--linker-arg=&lt;arg&gt;</span></code>, Pass <code class="docutils literal notranslate"><span class="pre">&lt;arg&gt;</span></code> to the linker. Repeat it for each argument, for example <code class="docutils literal notranslate"><span class="pre">--linker-arg=-rpath</span> <span class="pre">--linker-arg=/opt/lib</span></code>. The files, <code class="docutils literal notranslate"><span class="pre">-L</span></code>, <code class="docutils literal notranslate"><span class="pre">-l</span></code> and <code class="docutils literal notranslate"><span class="pre">--linker-arg</span></code> reach the linker in command line order, so <code class="docutils literal notranslate"><span class="pre">--linker-arg=--whole-archive</span> <span class="pre">-lfoo</span> <span class="pre">--linker-arg=--no-whole-archive</span></code> applies to <code class="docutils literal notranslate"><span class="pre">foo</span></code> only. A file after <code class="docutils literal notranslate"><span class="pre">--</span></code> stays a file for the linker even if its name starts with <code class="docutils literal notranslate"><span class="pre">-</span></code></p></li>
 </ul>
 </section>
 <section id="compiler-feature-selections">
 <h3 id="compiler-feature-selections">Compiler feature selections<a class="headerlink" href="#compiler-feature-selections" title="Link zu dieser Überschrift">¶</a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">--fast</span></code>, Optimize for best performance on the host CPU (disable strict standard compliance). This implies native CPU selection unless <code class="docutils literal notranslate"><span class="pre">--march</span></code>, <code class="docutils literal notranslate"><span class="pre">--mcpu</span></code>, <code class="docutils literal notranslate"><span class="pre">--mtune</span></code>, or <code class="docutils literal notranslate"><span class="pre">--target</span></code> is specified. Without <code class="docutils literal notranslate"><span class="pre">--fast</span></code>, the LLVM backend runs no optimizations, like <code class="docutils literal notranslate"><span class="pre">-O0</span></code> in Clang and Flang (WebAssembly targets keep LLVM’s default code generation level, which keeps the number of locals per function within engine limits); <code class="docutils literal notranslate"><span class="pre">-O&lt;level&gt;</span></code> is currently accepted and ignored. Runtime checks are off, and LLVM is told that the corresponding errors cannot happen (<code class="docutils literal notranslate"><span class="pre">nsw</span></code>, <code class="docutils literal notranslate"><span class="pre">noalias</span></code>, TBAA, and fast-math <code class="docutils literal notranslate"><span class="pre">nnan</span></code>/<code class="docutils literal notranslate"><span class="pre">ninf</span></code>).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--fast</span></code>, Optimize for best performance on the host CPU (disable strict standard compliance). This implies native CPU selection unless <code class="docutils literal notranslate"><span class="pre">--arch</span></code>, <code class="docutils literal notranslate"><span class="pre">--cpu</span></code>, <code class="docutils literal notranslate"><span class="pre">--tune</span></code>, or <code class="docutils literal notranslate"><span class="pre">--target</span></code> is specified. Without <code class="docutils literal notranslate"><span class="pre">--fast</span></code>, the LLVM backend runs no optimizations, like <code class="docutils literal notranslate"><span class="pre">-O0</span></code> in Clang and Flang (WebAssembly targets keep LLVM’s default code generation level, which keeps the number of locals per function within engine limits); <code class="docutils literal notranslate"><span class="pre">-O1</span></code>, <code class="docutils literal notranslate"><span class="pre">-O2</span></code> and <code class="docutils literal notranslate"><span class="pre">-O3</span></code> (or <code class="docutils literal notranslate"><span class="pre">-O</span> <span class="pre">2</span></code>) are currently accepted and ignored; other levels, such as <code class="docutils literal notranslate"><span class="pre">-O0</span></code>, <code class="docutils literal notranslate"><span class="pre">-Os</span></code> or <code class="docutils literal notranslate"><span class="pre">-Ofast</span></code>, are rejected. Runtime checks are off, and LLVM is told that the corresponding errors cannot happen (<code class="docutils literal notranslate"><span class="pre">nsw</span></code>, <code class="docutils literal notranslate"><span class="pre">noalias</span></code>, TBAA, and fast-math <code class="docutils literal notranslate"><span class="pre">nnan</span></code>/<code class="docutils literal notranslate"><span class="pre">ninf</span></code>).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--fast-safe</span></code>, The optimizations of <code class="docutils literal notranslate"><span class="pre">--fast</span></code>, with every runtime check still on. LLVM is not told that a runtime error cannot happen, so a failing check is reported instead of becoming undefined behavior. It selects the native CPU the same way <code class="docutils literal notranslate"><span class="pre">--fast</span></code> does. It cannot be combined with <code class="docutils literal notranslate"><span class="pre">--fast</span></code>. <code class="docutils literal notranslate"><span class="pre">--array-bounds-checking</span></code> and <code class="docutils literal notranslate"><span class="pre">--no-array-bounds-checking</span></code> override the check either mode would select.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--implicit-argument-casting</span></code>, Allow implicit argument casting</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--implicit-argument-casting</span></code>, Allow implicit argument casting; <code class="docutils literal notranslate"><span class="pre">--no-implicit-argument-casting</span></code> disables it</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--default-integer-kind=&lt;kind&gt;</span></code>, Kind of the default integer type (<code class="docutils literal notranslate"><span class="pre">4</span></code> or <code class="docutils literal notranslate"><span class="pre">8</span></code>). Kind 8 also selects <code class="docutils literal notranslate"><span class="pre">--descriptor-index-64</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--default-real-kind=&lt;kind&gt;</span></code>, Kind of the default real type (<code class="docutils literal notranslate"><span class="pre">4</span></code> or <code class="docutils literal notranslate"><span class="pre">8</span></code>). Double precision stays kind 8</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--internal-procedure-thunks</span> <span class="pre">&lt;K&gt;</span></code>, The number of instances of a procedure that can be active at the same time while holding procedure values of its internal procedures (default 8); see <span class="xref myst">Procedure values of internal procedures</span></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--implicit-interface</span></code>, Allow implicit interface</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--implicit-typing</span></code>, Allow implicit typing</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--implicit-typing</span></code>, Allow implicit typing; <code class="docutils literal notranslate"><span class="pre">--no-implicit-typing</span></code> disables it</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--openmp</span></code>, Enable OpenMP</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--print-leading-space</span></code>, Print leading white space if format is unspecified</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--realloc-lhs-arrays</span></code>, Reallocate left hand side automatically for arrays</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--disable-realloc-lhs-arrays</span></code>, Disables reallocating left hand side automatically for arrays</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--no-realloc-lhs-arrays</span></code>, Do not reallocate left hand side automatically for arrays</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--target</span> <span class="pre">&lt;value&gt;</span></code>, Generate code for the given target</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">-sSETTING[=VALUE]</span></code> or <code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">SETTING[=VALUE]</span></code>, Forward a setting to the Emscripten driver when linking with an LLVM-based backend and <code class="docutils literal notranslate"><span class="pre">--target=wasm32-unknown-emscripten</span></code>. Repeat for multiple settings, for example <code class="docutils literal notranslate"><span class="pre">-sMODULARIZE</span> <span class="pre">-sEXPORT_ES6</span></code>. User settings follow the default stack and memory settings, so they can override them. Quote list or string values as single shell arguments, for example <code class="docutils literal notranslate"><span class="pre">"-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']"</span></code>. These settings are not host linker flags; <code class="docutils literal notranslate"><span class="pre">-W</span></code> forwarding is unchanged.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--march</span> <span class="pre">&lt;value&gt;</span></code>, Select the instruction-set architecture. Use <code class="docutils literal notranslate"><span class="pre">native</span></code> for the host ISA.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--mcpu</span> <span class="pre">&lt;value&gt;</span></code>, Select both the CPU instruction set and scheduling model. Use <code class="docutils literal notranslate"><span class="pre">native</span></code> for the host CPU.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--mtune</span> <span class="pre">&lt;value&gt;</span></code>, Select the CPU scheduling model without changing the instruction set. Use <code class="docutils literal notranslate"><span class="pre">native</span></code> for the host CPU.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--mcmodel</span> <span class="pre">&lt;model&gt;</span></code>, Select the LLVM code model (<code class="docutils literal notranslate"><span class="pre">tiny</span></code>, <code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code>, <code class="docutils literal notranslate"><span class="pre">medium</span></code>, <code class="docutils literal notranslate"><span class="pre">large</span></code>; target-dependent, e.g. <code class="docutils literal notranslate"><span class="pre">--mcmodel=medium</span></code> on x86-64 for programs with more than 2 GB of static data).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">-sSETTING[=VALUE]</span></code> or <code class="docutils literal notranslate"><span class="pre">-s</span> <span class="pre">SETTING[=VALUE]</span></code>, Forward a setting to the Emscripten driver when linking with an LLVM-based backend and <code class="docutils literal notranslate"><span class="pre">--target=wasm32-unknown-emscripten</span></code>. Repeat for multiple settings, for example <code class="docutils literal notranslate"><span class="pre">-sMODULARIZE</span> <span class="pre">-sEXPORT_ES6</span></code>. User settings follow the default stack and memory settings, so they can override them. Quote list or string values as single shell arguments, for example <code class="docutils literal notranslate"><span class="pre">"-sEXPORTED_RUNTIME_METHODS=['ccall','cwrap']"</span></code>. These settings are not host linker arguments; <code class="docutils literal notranslate"><span class="pre">--linker-arg</span></code> forwarding is unchanged.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--arch</span> <span class="pre">&lt;value&gt;</span></code>, Select the instruction-set architecture. Use <code class="docutils literal notranslate"><span class="pre">native</span></code> for the host ISA.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--cpu</span> <span class="pre">&lt;value&gt;</span></code>, Select both the CPU instruction set and scheduling model. Use <code class="docutils literal notranslate"><span class="pre">native</span></code> for the host CPU. An explicit <code class="docutils literal notranslate"><span class="pre">--arch</span></code> or <code class="docutils literal notranslate"><span class="pre">--tune</span></code> overrides the corresponding part, in either order.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--tune</span> <span class="pre">&lt;value&gt;</span></code>, Select the CPU scheduling model without changing the instruction set. Use <code class="docutils literal notranslate"><span class="pre">native</span></code> for the host CPU.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--code-model</span> <span class="pre">&lt;model&gt;</span></code>, Select the LLVM code model (<code class="docutils literal notranslate"><span class="pre">tiny</span></code>, <code class="docutils literal notranslate"><span class="pre">small</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code>, <code class="docutils literal notranslate"><span class="pre">medium</span></code>, <code class="docutils literal notranslate"><span class="pre">large</span></code>; target-dependent, e.g. <code class="docutils literal notranslate"><span class="pre">--code-model=medium</span></code> on x86-64 for programs with more than 2 GB of static data). Every value given is validated; the last one is used.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--pic</span></code>, Generate position independent code, as for a shared library.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--pie</span></code>, Generate position independent code for an executable. It does not select a position independent executable link; add <code class="docutils literal notranslate"><span class="pre">--linker-arg=-pie</span></code> for that. WebAssembly targets keep their static relocation model.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--backend</span></code> flag is used to specify the target backend for code generation in LFortran. The supported backends are:</p>
 <ul>
 <li><p><code class="docutils literal notranslate"><span class="pre">llvm</span></code>: The most advanced and default backend, used for generating LLVM IR or machine code through LLVM.</p></li>
@@ -1096,7 +1109,9 @@ builtin macro values, not parser diagnostic remapping.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--error-format</span> <span class="pre">&lt;value&gt;</span></code>, Control how errors are produced (human, short)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--no-error-banner</span></code>, Turn off error banner</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">--no-warnings</span></code>, Turn off all warnings</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--warnings[=&lt;selector&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-warnings[=&lt;selector&gt;]</span></code>, Report or hide the selected warning or group of warnings; see <span class="xref myst">Warnings</span></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--warnings-as-errors[=&lt;selector&gt;]</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-warnings-as-errors[=&lt;selector&gt;]</span></code>, Make the selected reported warnings errors, or keep them warnings</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--style-suggestions</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-style-suggestions</span></code>, Enable or turn off style suggestions</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-S</span></code>, Emit assembly, do not assemble or link</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--time-report</span></code>, Show compilation time report</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">-v</span></code>, Be more verbose</p></li>
@@ -1118,6 +1133,127 @@ builtin macro values, not parser diagnostic remapping.</p>
 <h3 id="compiler-debugging">Compiler debugging<a class="headerlink" href="#compiler-debugging" title="Link zu dieser Überschrift">¶</a></h3>
 <p>A number of command-line options select various text outputs useful
 for debugging the compiler.  See <code class="docutils literal notranslate"><span class="pre">lfortran</span> <span class="pre">--help</span></code> for a list.</p>
+</section>
+<section id="warnings">
+<h3 id="warnings">Warnings<a class="headerlink" href="#warnings" title="Link zu dieser Überschrift">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">lfortran</span> <span class="pre">--help=warnings</span></code> lists every warning, its group and its default.
+A selector is a warning name or a group:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">implicit-save</span></code>, a variable is initialized in its declaration and therefore
+has the <code class="docutils literal notranslate"><span class="pre">save</span></code> attribute implicitly (on by default)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">deprecated-option</span></code>, a temporary compatibility spelling of a command line
+option is used (on by default, except for the quiet spellings that are
+reported only on request; see
+<span class="xref myst">Migrating from older options</span>)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">all</span></code>, every warning, including the ones that are off by default</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">extra</span></code>, the warnings that are off by default in some cases</p></li>
+</ul>
+<p>Without a selector, <code class="docutils literal notranslate"><span class="pre">--warnings</span></code> restores the default of every warning and
+the other options apply to every warning. A warning name takes precedence over
+a group, and a group over the global options; among options of the same
+precedence, the last one wins. A hidden warning is never made an error. For
+example, <code class="docutils literal notranslate"><span class="pre">--no-warnings</span> <span class="pre">--warnings=implicit-save</span></code> reports only that warning,
+and <code class="docutils literal notranslate"><span class="pre">--warnings-as-errors</span> <span class="pre">--no-warnings-as-errors=deprecated-option</span></code> makes
+every reported warning an error except the deprecated options. Each
+diagnostic names the option that selects it:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>warning: '--mcpu=native' is deprecated; use '--cpu=native' instead [--warnings=deprecated-option]
+</pre></div>
+</div>
+<p>Style suggestions are controlled separately by <code class="docutils literal notranslate"><span class="pre">--style-suggestions</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--no-style-suggestions</span></code>, and are never made errors.</p>
+</section>
+<section id="migrating-from-older-options">
+<h3 id="migrating-from-older-options">Migrating from older options<a class="headerlink" href="#migrating-from-older-options" title="Link zu dieser Überschrift">¶</a></h3>
+<p>The following spellings are deprecated and will be removed. They select the
+same setting as their canonical replacements, with identical validation. Each
+one is diagnosed at most once per invocation under the <code class="docutils literal notranslate"><span class="pre">deprecated-option</span></code>
+warning:</p>
+<table>
+<thead>
+<tr class="row-odd"><th class="head"><p>Deprecated option</p></th>
+<th class="head"><p>Canonical replacement</p></th>
+<th class="head"><p>Warning behavior</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--march=VALUE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--arch=VALUE</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mcpu=VALUE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--cpu=VALUE</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mtune=VALUE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--tune=VALUE</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--disable-implicit-argument-casting</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-implicit-argument-casting</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--disable-realloc-lhs-arrays</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-realloc-lhs-arrays</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-fdefault-real-8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--default-real-kind=8</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-fdefault-double-8</span></code></p></td>
+<td><p>omit it; double precision already stays kind 8, even with <code class="docutils literal notranslate"><span class="pre">--default-real-kind=8</span></code></p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--generate-object-code</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--separate-compilation</span></code> (not <code class="docutils literal notranslate"><span class="pre">-c</span></code>)</p></td>
+<td><p>Warns by default</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-fPIC</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--pic</span></code></p></td>
+<td><p>Quiet by default (reported with <code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code>, <code class="docutils literal notranslate"><span class="pre">--warnings=extra</span></code>, or <code class="docutils literal notranslate"><span class="pre">--warnings=all</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-fPIE</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--pie</span></code></p></td>
+<td><p>Quiet by default (reported with <code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code>, <code class="docutils literal notranslate"><span class="pre">--warnings=extra</span></code>, or <code class="docutils literal notranslate"><span class="pre">--warnings=all</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">-Wl,ARG1,ARG2</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--linker-arg=ARG1</span> <span class="pre">--linker-arg=ARG2</span></code>, one per argument, in order</p></td>
+<td><p>Quiet by default (reported with <code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code>, <code class="docutils literal notranslate"><span class="pre">--warnings=extra</span></code>, or <code class="docutils literal notranslate"><span class="pre">--warnings=all</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">-fdefault-integer-8</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--default-integer-kind=8</span></code></p></td>
+<td><p>Quiet by default (reported with <code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code>, <code class="docutils literal notranslate"><span class="pre">--warnings=extra</span></code>, or <code class="docutils literal notranslate"><span class="pre">--warnings=all</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--disable-implicit-typing</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-implicit-typing</span></code></p></td>
+<td><p>Quiet by default (reported with <code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code>, <code class="docutils literal notranslate"><span class="pre">--warnings=extra</span></code>, or <code class="docutils literal notranslate"><span class="pre">--warnings=all</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+<p>The five quiet spellings are still generated by build tools and wrappers
+(CMake, fpm, Spack, LAPACK ILP64 builds and the Fortran Playground), so they
+do not emit a warning unless explicitly requested. Each one will begin warning
+by default once the tools that generate it have released the replacement,
+independently of the others. An old spelling is removed once its producers use
+the replacement; the schedule is tracked in
+<a class="reference external" href="https://github.com/lfortran/lfortran/issues/21043">#21043</a>.</p>
+<p>Control deprecation diagnostics with the <code class="docutils literal notranslate"><span class="pre">deprecated-option</span></code> selector:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--no-warnings=deprecated-option</span></code> suppresses all deprecated-option warnings.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code> (or <code class="docutils literal notranslate"><span class="pre">--warnings=extra</span></code> / <code class="docutils literal notranslate"><span class="pre">--warnings=all</span></code>)
+enables reporting for all deprecated options, including the five quiet ones.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--warnings-as-errors=deprecated-option</span></code> (or <code class="docutils literal notranslate"><span class="pre">--warnings-as-errors</span></code>) turns
+reported deprecated-option warnings into errors; combine with
+<code class="docutils literal notranslate"><span class="pre">--warnings=deprecated-option</span></code> to make the quiet spellings errors too.</p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">--mcmodel=VALUE</span></code> is now <code class="docutils literal notranslate"><span class="pre">--code-model=VALUE</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">-ffixed-line-length-N</span></code> is now <code class="docutils literal notranslate"><span class="pre">--fixed-line-length=N</span></code>
+(<code class="docutils literal notranslate"><span class="pre">-ffixed-line-length-none</span></code> and <code class="docutils literal notranslate"><span class="pre">-ffixed-line-length-0</span></code> are
+<code class="docutils literal notranslate"><span class="pre">--fixed-line-length=none</span></code>). The old spellings of these two options are
+already retired and rejected with a hint naming the replacement. Other <code class="docutils literal notranslate"><span class="pre">-f</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-m</span></code> and <code class="docutils literal notranslate"><span class="pre">-W</span></code> options, such as <code class="docutils literal notranslate"><span class="pre">-Wall</span></code> or <code class="docutils literal notranslate"><span class="pre">-Werror</span></code>, are rejected; use the
+warning options above and <code class="docutils literal notranslate"><span class="pre">--linker-arg</span></code>. An empty linker argument, as in
+<code class="docutils literal notranslate"><span class="pre">-Wl,-rpath,,</span></code>, <code class="docutils literal notranslate"><span class="pre">-Wl,a,,b</span></code> or <code class="docutils literal notranslate"><span class="pre">--linker-arg=</span></code>, is rejected.</p>
 </section>
 </section>
 <section id="examples">
@@ -1214,7 +1350,7 @@ For mixed-language programs that need GCC-specific helpers such as
 <code class="docutils literal notranslate"><span class="pre">__morestack</span></code>, the default linker also searches a matching <code class="docutils literal notranslate"><span class="pre">libgcc.a</span></code> after
 compiler-rt if one is installed.</p>
 <p>For default dynamic links, LLD searches user library directories, including
-those passed with <code class="docutils literal notranslate"><span class="pre">-Wl,-L</span></code>, before the system directories. If a development
+those passed with <code class="docutils literal notranslate"><span class="pre">--linker-arg=-L&lt;dir&gt;</span></code>, before the system directories. If a development
 file such as <code class="docutils literal notranslate"><span class="pre">librt.so</span></code> or <code class="docutils literal notranslate"><span class="pre">librt.a</span></code> is missing, the linker scripts in
 <code class="docutils literal notranslate"><span class="pre">crt/host-libs/</span></code> beside the LFortran runtime resolve <code class="docutils literal notranslate"><span class="pre">-lrt</span></code> to the installed
 <code class="docutils literal notranslate"><span class="pre">librt.so.1</span></code>. This also works for library requests in linker scripts and
@@ -1223,7 +1359,7 @@ files remain valid for incremental builds.</p>
 <p>Legacy <code class="docutils literal notranslate"><span class="pre">.init</span></code> and <code class="docutils literal notranslate"><span class="pre">.fini</span></code> code runs as with the system C startup files on
 x86_64, AArch64 and ppc64le; RISC-V glibc does not use legacy
 <code class="docutils literal notranslate"><span class="pre">DT_INIT</span></code>/<code class="docutils literal notranslate"><span class="pre">DT_FINI</span></code> by default. An executable’s explicit
-<code class="docutils literal notranslate"><span class="pre">-Wl,--init=setup</span></code> selects <code class="docutils literal notranslate"><span class="pre">setup</span></code> instead of <code class="docutils literal notranslate"><span class="pre">_init</span></code>, including for PIE
+<code class="docutils literal notranslate"><span class="pre">--linker-arg=--init=setup</span></code> selects <code class="docutils literal notranslate"><span class="pre">setup</span></code> instead of <code class="docutils literal notranslate"><span class="pre">_init</span></code>, including for PIE
 links. LFortran’s <code class="docutils literal notranslate"><span class="pre">crt1.o</span></code> also supplies glibc’s
 <code class="docutils literal notranslate"><span class="pre">__data_start</span></code> and weak <code class="docutils literal notranslate"><span class="pre">data_start</span></code> symbols. The bundled CRT objects and
 nonshared fallback archive remain native objects even when the compiler itself
