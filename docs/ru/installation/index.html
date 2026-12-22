@@ -873,11 +873,7 @@ pixi<span class="w"> </span>run<span class="w"> </span>-e<span class="w"> </span
 <code class="docutils literal notranslate"><span class="pre">caffeine</span> <span class="pre">--force</span></code> rebuilds it, e.g. after changes to the compiler that might
 impact the Fortran code in Caffeine. A rebuild re-uses the GASNet already
 installed there. Other arguments are passed to Caffeine’s <code class="docutils literal notranslate"><span class="pre">install.sh</span></code>, for
-example <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">caffeine</span> <span class="pre">--force</span> <span class="pre">--verbose</span></code>. It applies
-<code class="docutils literal notranslate"><span class="pre">ci/caffeine_0.8.4_lfortran_options.patch</span></code>, like the CI scripts that build
-Caffeine: Caffeine 0.8.4 passes <code class="docutils literal notranslate"><span class="pre">-O0</span></code> and the warning options of GASNet’s C
-compiler to LFortran, which rejects them. Remove the patch once the pinned
-Caffeine release passes LFortran only its own options.</p>
+example <code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">run</span> <span class="pre">caffeine</span> <span class="pre">--force</span> <span class="pre">--verbose</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">caf_run</span> <span class="pre">[-n</span> <span class="pre">images]</span> <span class="pre">file.f90</span> <span class="pre">[lfortran</span> <span class="pre">args...]</span></code> passes the arguments after
 the source file, such as extra source files and <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> or
 <code class="docutils literal notranslate"><span class="pre">--coarray=false</span></code>, to LFortran. With <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> it links Caffeine and
