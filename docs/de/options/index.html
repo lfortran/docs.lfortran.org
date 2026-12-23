@@ -369,9 +369,9 @@
         </li>
         <li class="md-nav__item"><a href="#implicit-interface" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--implicit-interface</span></code></a>
         </li>
-        <li class="md-nav__item"><a href="#implicit-arg-cast" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--implicit-arg-cast</span></code></a>
+        <li class="md-nav__item"><a href="#implicit-arg-casting" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--implicit-arg-casting</span></code></a>
         </li>
-        <li class="md-nav__item"><a href="#logical-cast" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--logical-cast</span></code></a>
+        <li class="md-nav__item"><a href="#logical-casting" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--logical-casting</span></code></a>
         </li>
         <li class="md-nav__item"><a href="#logical-short-circuit" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--logical-short-circuit</span></code></a>
         </li>
@@ -1033,9 +1033,9 @@
         </li>
         <li class="md-nav__item"><a href="#implicit-interface" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--implicit-interface</span></code></a>
         </li>
-        <li class="md-nav__item"><a href="#implicit-arg-cast" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--implicit-arg-cast</span></code></a>
+        <li class="md-nav__item"><a href="#implicit-arg-casting" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--implicit-arg-casting</span></code></a>
         </li>
-        <li class="md-nav__item"><a href="#logical-cast" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--logical-cast</span></code></a>
+        <li class="md-nav__item"><a href="#logical-casting" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--logical-casting</span></code></a>
         </li>
         <li class="md-nav__item"><a href="#logical-short-circuit" class="md-nav__link"><code class="docutils literal notranslate"><span class="pre">--logical-short-circuit</span></code></a>
         </li>
@@ -1644,8 +1644,8 @@ Cannot be combined with <code class="docutils literal notranslate"><span class="
 preset’s default in either order.</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">--std=f23</span></code>: enables stricter Fortran 2023 conformance checks and defaults
-<code class="docutils literal notranslate"><span class="pre">--no-style-suggestions</span></code>, <code class="docutils literal notranslate"><span class="pre">--implicit-typing</span></code>, <code class="docutils literal notranslate"><span class="pre">--implicit-arg-cast</span></code>,
-<code class="docutils literal notranslate"><span class="pre">--implicit-interface</span></code>, <code class="docutils literal notranslate"><span class="pre">--leading-space</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-logical-cast</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">--no-style-suggestions</span></code>, <code class="docutils literal notranslate"><span class="pre">--implicit-typing</span></code>, <code class="docutils literal notranslate"><span class="pre">--implicit-arg-casting</span></code>,
+<code class="docutils literal notranslate"><span class="pre">--implicit-interface</span></code>, <code class="docutils literal notranslate"><span class="pre">--leading-space</span></code>, <code class="docutils literal notranslate"><span class="pre">--no-logical-casting</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">--realloc-lhs-arrays</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--std=legacy</span></code>: applies the same defaults as <code class="docutils literal notranslate"><span class="pre">f23</span></code> except it leaves
 <code class="docutils literal notranslate"><span class="pre">--realloc-lhs-arrays</span></code> off and strict F2023 checks off, and additionally
@@ -1711,21 +1711,21 @@ off in <code class="docutils literal notranslate"><span class="pre">--std=lf</sp
 <code class="docutils literal notranslate"><span class="pre">--implicit-interface</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-implicit-interface</span></code> overrides <code class="docutils literal notranslate"><span class="pre">--std</span></code> in either
 order.</p>
 </section>
-<section id="implicit-arg-cast">
-<h3 id="implicit-arg-cast"><code class="docutils literal notranslate"><span class="pre">--implicit-arg-cast</span></code><a class="headerlink" href="#implicit-arg-cast" title="Link zu dieser Überschrift">¶</a></h3>
-<p><strong>Allow implicit argument type casting.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-implicit-arg-cast</span></code>)</em></p>
+<section id="implicit-arg-casting">
+<h3 id="implicit-arg-casting"><code class="docutils literal notranslate"><span class="pre">--implicit-arg-casting</span></code><a class="headerlink" href="#implicit-arg-casting" title="Link zu dieser Überschrift">¶</a></h3>
+<p><strong>Allow implicit argument type casting.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-implicit-arg-casting</span></code>)</em></p>
 <p>Allow implicit type casting of actual arguments to match dummy argument types
 in procedure calls (default: off in <code class="docutils literal notranslate"><span class="pre">--std=lf</span></code>, on in <code class="docutils literal notranslate"><span class="pre">--std=f23</span></code> and
-<code class="docutils literal notranslate"><span class="pre">--std=legacy</span></code>). Explicit <code class="docutils literal notranslate"><span class="pre">--implicit-arg-cast</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-implicit-arg-cast</span></code>
-overrides <code class="docutils literal notranslate"><span class="pre">--std</span></code> in either order.</p>
+<code class="docutils literal notranslate"><span class="pre">--std=legacy</span></code>). Explicit <code class="docutils literal notranslate"><span class="pre">--implicit-arg-casting</span></code> /
+<code class="docutils literal notranslate"><span class="pre">--no-implicit-arg-casting</span></code> overrides <code class="docutils literal notranslate"><span class="pre">--std</span></code> in either order.</p>
 </section>
-<section id="logical-cast">
-<h3 id="logical-cast"><code class="docutils literal notranslate"><span class="pre">--logical-cast</span></code><a class="headerlink" href="#logical-cast" title="Link zu dieser Überschrift">¶</a></h3>
-<p><strong>Allow implicit logical/integer casting.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-logical-cast</span></code>)</em></p>
+<section id="logical-casting">
+<h3 id="logical-casting"><code class="docutils literal notranslate"><span class="pre">--logical-casting</span></code><a class="headerlink" href="#logical-casting" title="Link zu dieser Überschrift">¶</a></h3>
+<p><strong>Allow implicit logical/integer casting.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-logical-casting</span></code>)</em></p>
 <p>Allow implicit conversions between <code class="docutils literal notranslate"><span class="pre">logical</span></code> and <code class="docutils literal notranslate"><span class="pre">integer</span></code> values in
 assignments and array initializers (default: off, including under <code class="docutils literal notranslate"><span class="pre">--std=f23</span></code>
-and <code class="docutils literal notranslate"><span class="pre">--std=legacy</span></code>). Explicit <code class="docutils literal notranslate"><span class="pre">--logical-cast</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-logical-cast</span></code> overrides
-<code class="docutils literal notranslate"><span class="pre">--std</span></code> in either order.</p>
+and <code class="docutils literal notranslate"><span class="pre">--std=legacy</span></code>). Explicit <code class="docutils literal notranslate"><span class="pre">--logical-casting</span></code> / <code class="docutils literal notranslate"><span class="pre">--no-logical-casting</span></code>
+overrides <code class="docutils literal notranslate"><span class="pre">--std</span></code> in either order.</p>
 </section>
 <section id="logical-short-circuit">
 <h3 id="logical-short-circuit"><code class="docutils literal notranslate"><span class="pre">--logical-short-circuit</span></code><a class="headerlink" href="#logical-short-circuit" title="Link zu dieser Überschrift">¶</a></h3>
@@ -2659,7 +2659,7 @@ most once per invocation under the <code class="docutils literal notranslate"><s
 <td><p>Warns by default</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--disable-implicit-argument-casting</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--no-implicit-arg-cast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--no-implicit-arg-casting</span></code></p></td>
 <td><p>Warns by default</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--disable-realloc-lhs-arrays</span></code></p></td>
@@ -2751,62 +2751,58 @@ most once per invocation under the <code class="docutils literal notranslate"><s
 <td><p>Quiet by default</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--implicit-argument-casting,</span> <span class="pre">--no-implicit-argument-casting</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--implicit-arg-cast,</span> <span class="pre">--no-implicit-arg-cast</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--implicit-arg-casting,</span> <span class="pre">--no-implicit-arg-casting</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--logical-casting</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--logical-cast</span></code></p></td>
-<td><p>Quiet by default</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--print-targets</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--print-targets</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--show-targets</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--print-c-include-dir</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--print-c-include-dir</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--show-c-include-dir</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--show-gpu-kernel-source</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--show-gpu-kernel-source</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--show-gpu-kernel</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--verify-all-passes</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--verify-all-passes</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--verify-passes</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--with-intrinsic-mods</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--with-intrinsic-mods</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--intrinsic-mods</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--print-leading-space</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--print-leading-space</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--leading-space</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--internal-procedure-thunks=N</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--internal-procedure-thunks=N</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--max-proc-thunks=N</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--device-compiler=CMD</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--device-compiler=CMD</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--gpu-compiler=CMD</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gpu-allow-cpu-fallback</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--gpu-allow-cpu-fallback</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--gpu-cpu-fallback</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--gpu-loop-transforms=LIST</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gpu-loop-transforms=LIST</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--gpu-loop-opts=LIST</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--gpu-split-min-iterations=N</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--gpu-split-min-iterations=N</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--gpu-split-min=N</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mangle-underscore</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mangle-underscore</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--mangle=underscore</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--mangle-underscore-external</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--mangle-underscore-external</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">--mangle=underscore-ext</span></code></p></td>
 <td><p>Quiet by default</p></td>
 </tr>
