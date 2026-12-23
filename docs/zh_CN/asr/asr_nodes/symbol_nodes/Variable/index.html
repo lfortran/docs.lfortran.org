@@ -722,7 +722,8 @@
     presence presence, bool value_attr, bool target_attr,
     bool contiguous_attr, string? bindc_name, bool is_volatile,
     bool is_asynchronous, bool is_protected, pass_attr pass_attr,
-    identifier? self_argument, codimension* codims, symbol? common_block)
+    identifier? self_argument, codimension* codims, symbol? common_block,
+    ignore_tkr? ignore_tkr)
 </pre></div>
 </div>
 </section>
@@ -803,6 +804,9 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">common_block</span></code></p></td>
 <td><p>the <a class="reference internal" href="../CommonBlock/"><span class="doc std std-doc">CommonBlock</span></a> of the same symbol table whose storage the variable lives in, as one of its <code class="docutils literal notranslate"><span class="pre">members</span></code> or as the <code class="docutils literal notranslate"><span class="pre">variable</span></code> of one of its <code class="docutils literal notranslate"><span class="pre">associations</span></code>; <code class="docutils literal notranslate"><span class="pre">nil</span></code> for a variable with storage of its own.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ignore_tkr</span></code></p></td>
+<td><p>optional <a class="reference internal" href="../../helper_nodes/ignore_tkr/"><span class="doc std std-doc">ignore_tkr</span></a> exclusions for a dummy argument, from <code class="docutils literal notranslate"><span class="pre">!GCC$</span> <span class="pre">attributes</span> <span class="pre">no_arg_check</span></code> or <code class="docutils literal notranslate"><span class="pre">!DIR$/!DEC$</span> <span class="pre">ignore_tkr</span></code> directives; <code class="docutils literal notranslate"><span class="pre">nil</span></code> otherwise.</p></td>
 </tr>
 </tbody>
 </table>
