@@ -1078,7 +1078,7 @@
 <h2 id="declaration">Declaration<a class="headerlink" href="#declaration" title="Permalink to this headline">¶</a></h2>
 <section id="syntax">
 <h3 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permalink to this headline">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Flush(int label, expr unit, expr? err, expr? iomsg, expr? iostat)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Flush(int label, expr unit, expr? err, expr? iomsg, expr? iostat, bool ignore_unconnected)
 </pre></div>
 </div>
 </section>
@@ -1106,6 +1106,9 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">iostat</span></code></p></td>
 <td><p>a variable receiving the I/O status: zero on success, non-zero otherwise. The statement does not abort when it is present.</p></td>
 </tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ignore_unconnected</span></code></p></td>
+<td><p>true for the <code class="docutils literal notranslate"><span class="pre">FLUSH</span></code> subroutine extension, which ignores a unit that is not connected; <code class="docutils literal notranslate"><span class="pre">err</span></code>, <code class="docutils literal notranslate"><span class="pre">iomsg</span></code> and <code class="docutils literal notranslate"><span class="pre">iostat</span></code> are then absent. False for the <code class="docutils literal notranslate"><span class="pre">FLUSH</span></code> statement, for which it is an error.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1129,6 +1132,7 @@ It does not disconnect the unit, which is what <a class="reference internal" hre
 <span class="w">  </span><span class="ss">:err</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">  </span><span class="ss">:iomsg</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">  </span><span class="ss">:iostat</span><span class="w"> </span><span class="nv">nil</span>
+<span class="w">  </span><span class="ss">:ignore_unconnected</span><span class="w"> </span><span class="nv">false</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1393,6 +1397,7 @@ It does not disconnect the unit, which is what <a class="reference internal" hre
 <span class="w">            </span><span class="ss">:err</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">            </span><span class="ss">:iomsg</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">            </span><span class="ss">:iostat</span><span class="w"> </span><span class="nv">nil</span>
+<span class="w">            </span><span class="ss">:ignore_unconnected</span><span class="w"> </span><span class="nv">false</span>
 <span class="w">          </span><span class="p">)</span>
 <span class="w">          </span><span class="p">(</span><span class="nf">FileInquire</span>
 <span class="w">            </span><span class="ss">:label</span><span class="w"> </span><span class="mi">-1</span>

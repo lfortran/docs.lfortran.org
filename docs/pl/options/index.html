@@ -1417,7 +1417,7 @@ stacktrace support, linking with <code class="docutils literal notranslate"><spa
 <p><strong>Define MACRO[=VALUE] (default: 1).</strong></p>
 <p>Define a C preprocessor macro <code class="docutils literal notranslate"><span class="pre">MACRO</span></code> with value <code class="docutils literal notranslate"><span class="pre">VALUE</span></code>, or <code class="docutils literal notranslate"><span class="pre">1</span></code> if <code class="docutils literal notranslate"><span class="pre">=VALUE</span></code> is
 omitted (repeatable). <code class="docutils literal notranslate"><span class="pre">-D</span></code> does not enable C preprocessing on its own; pass
-<code class="docutils literal notranslate"><span class="pre">--cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">--cpp-infer</span></code> (for <code class="docutils literal notranslate"><span class="pre">.F</span></code>/<code class="docutils literal notranslate"><span class="pre">.F90</span></code> files), or <code class="docutils literal notranslate"><span class="pre">-E</span></code> for macros to take
+<code class="docutils literal notranslate"><span class="pre">--cpp</span></code>, <code class="docutils literal notranslate"><span class="pre">--cpp-infer</span></code> (by file extension), or <code class="docutils literal notranslate"><span class="pre">-E</span></code> for macros to take
 effect.</p>
 <p><code class="docutils literal notranslate"><span class="pre">-D</span></code> and <code class="docutils literal notranslate"><span class="pre">-U</span></code> are applied strictly in command-line order, so <code class="docutils literal notranslate"><span class="pre">-DX</span> <span class="pre">-UX</span></code> leaves
 <code class="docutils literal notranslate"><span class="pre">X</span></code> undefined while <code class="docutils literal notranslate"><span class="pre">-UX</span> <span class="pre">-DX</span></code> defines it.</p>
@@ -1674,12 +1674,13 @@ continuation character, <code class="docutils literal notranslate"><span class="
 </section>
 <section id="fixed-form-infer">
 <h3 id="fixed-form-infer"><code class="docutils literal notranslate"><span class="pre">--fixed-form-infer</span></code><a class="headerlink" href="#fixed-form-infer" title="Stały odnośnik do tego nagłówka">¶</a></h3>
-<p><strong>Infer fixed form from .f/.F extension.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-fixed-form-infer</span></code>)</em></p>
+<p><strong>Infer fixed form from file extension.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-fixed-form-infer</span></code>)</em></p>
 <p>Automatically select fixed-form parsing per file based on its filename
-extension: <code class="docutils literal notranslate"><span class="pre">.f</span></code> and <code class="docutils literal notranslate"><span class="pre">.F</span></code> are parsed as fixed form, while <code class="docutils literal notranslate"><span class="pre">.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">.F90</span></code> are
-parsed as free form (default: off). Useful when compiling mixed Fortran 77 and
-modern Fortran codebases such as LAPACK. Overridden by an explicit
-<code class="docutils literal notranslate"><span class="pre">--fixed-form</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-fixed-form</span></code>.</p>
+extension: <code class="docutils literal notranslate"><span class="pre">.f</span></code>, <code class="docutils literal notranslate"><span class="pre">.for</span></code>, <code class="docutils literal notranslate"><span class="pre">.ftn</span></code> and <code class="docutils literal notranslate"><span class="pre">.fpp</span></code> (also in uppercase) are parsed as
+fixed form, while <code class="docutils literal notranslate"><span class="pre">.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">.f95</span></code>, <code class="docutils literal notranslate"><span class="pre">.f03</span></code>, <code class="docutils literal notranslate"><span class="pre">.f08</span></code>, <code class="docutils literal notranslate"><span class="pre">.f18</span></code> and <code class="docutils literal notranslate"><span class="pre">.f23</span></code> (also with an
+uppercase <code class="docutils literal notranslate"><span class="pre">F</span></code>) are parsed as free form (default: off). Useful when compiling
+mixed Fortran 77 and modern Fortran codebases such as LAPACK. Overridden by an
+explicit <code class="docutils literal notranslate"><span class="pre">--fixed-form</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-fixed-form</span></code>.</p>
 </section>
 <section id="fixed-line-length-n">
 <h3 id="fixed-line-length-n"><code class="docutils literal notranslate"><span class="pre">--fixed-line-length</span> <span class="pre">N</span></code><a class="headerlink" href="#fixed-line-length-n" title="Stały odnośnik do tego nagłówka">¶</a></h3>
@@ -1826,8 +1827,9 @@ include search paths or parser diagnostic remapping.</p>
 <h3 id="cpp-infer"><code class="docutils literal notranslate"><span class="pre">--cpp-infer</span></code><a class="headerlink" href="#cpp-infer" title="Stały odnośnik do tego nagłówka">¶</a></h3>
 <p><strong>Infer C preprocessing from file extension.</strong> <em>(Negation: <code class="docutils literal notranslate"><span class="pre">--no-cpp-infer</span></code>)</em></p>
 <p>Automatically enable C preprocessing per file based on its filename extension:
-<code class="docutils literal notranslate"><span class="pre">.F90</span></code> and <code class="docutils literal notranslate"><span class="pre">.F</span></code> (uppercase) are preprocessed, while <code class="docutils literal notranslate"><span class="pre">.f90</span></code> and <code class="docutils literal notranslate"><span class="pre">.f</span></code> are not
-(default: off). Overridden by an explicit <code class="docutils literal notranslate"><span class="pre">--cpp</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-cpp</span></code>.</p>
+names with an uppercase <code class="docutils literal notranslate"><span class="pre">F</span></code>, such as <code class="docutils literal notranslate"><span class="pre">.F90</span></code>, <code class="docutils literal notranslate"><span class="pre">.F95</span></code>, <code class="docutils literal notranslate"><span class="pre">.F</span></code> and <code class="docutils literal notranslate"><span class="pre">.FOR</span></code>, and <code class="docutils literal notranslate"><span class="pre">.fpp</span></code>
+are preprocessed, while <code class="docutils literal notranslate"><span class="pre">.f90</span></code>, <code class="docutils literal notranslate"><span class="pre">.f95</span></code>, <code class="docutils literal notranslate"><span class="pre">.f</span></code> and <code class="docutils literal notranslate"><span class="pre">.for</span></code> are not (default: off).
+Overridden by an explicit <code class="docutils literal notranslate"><span class="pre">--cpp</span></code> or <code class="docutils literal notranslate"><span class="pre">--no-cpp</span></code>.</p>
 </section>
 <section id="prescan">
 <h3 id="prescan"><code class="docutils literal notranslate"><span class="pre">--prescan</span></code><a class="headerlink" href="#prescan" title="Stały odnośnik do tego nagłówka">¶</a></h3>
