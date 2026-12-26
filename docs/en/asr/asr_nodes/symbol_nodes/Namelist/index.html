@@ -722,7 +722,7 @@
 <section id="syntax">
 <h3 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Permalink to this headline">¶</a></h3>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Namelist(symbol_table parent_symtab, identifier group_name,
-    symbol* var_list)
+    symbol* var_list, access access)
 </pre></div>
 </div>
 </section>
@@ -743,6 +743,9 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">var_list</span></code></p></td>
 <td><p>the variables of the group, in declaration order.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">access</span></code></p></td>
+<td><p>whether the group is <code class="docutils literal notranslate"><span class="pre">Public</span></code> or <code class="docutils literal notranslate"><span class="pre">Private</span></code> in its module.</p></td>
 </tr>
 </tbody>
 </table>
@@ -772,6 +775,7 @@ run time.</p>
 <span class="w">    </span><span class="p">(</span><span class="nf">SymbolRef</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="s">"x"</span><span class="p">)</span>
 <span class="w">    </span><span class="p">(</span><span class="nf">SymbolRef</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="s">"y"</span><span class="p">)</span>
 <span class="w">  </span><span class="p">]</span>
+<span class="w">  </span><span class="ss">:access</span><span class="w"> </span><span class="ss">:Public</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -791,6 +795,7 @@ run time.</p>
 <span class="w">                </span><span class="p">(</span><span class="nf">SymbolRef</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="s">"x"</span><span class="p">)</span>
 <span class="w">                </span><span class="p">(</span><span class="nf">SymbolRef</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="s">"y"</span><span class="p">)</span>
 <span class="w">              </span><span class="p">]</span>
+<span class="w">              </span><span class="ss">:access</span><span class="w"> </span><span class="ss">:Public</span>
 <span class="w">            </span><span class="p">)</span>
 <span class="w">            </span><span class="s">"x"</span><span class="w"> </span><span class="p">(</span><span class="nf">Variable</span>
 <span class="w">              </span><span class="ss">:parent_symtab</span><span class="w"> </span><span class="mi">1</span>
