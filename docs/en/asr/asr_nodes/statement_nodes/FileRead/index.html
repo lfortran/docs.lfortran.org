@@ -63,7 +63,7 @@
     <link rel="shortcut icon" href="../../../../_static/lfortran-logo.svg"/>
     <link rel="index" title="Index" href="../../../../genindex/" />
     <link rel="search" title="Search" href="../../../../search/" />
-    <link rel="next" title="FileRewind" href="../FileRewind/" />
+    <link rel="next" title="FileReadItem" href="../FileReadItem/" />
     <link rel="prev" title="FileOpen" href="../FileOpen/" />
   
    
@@ -693,6 +693,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../FileReadItem/" class="md-nav__link">FileReadItem</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../FileRewind/" class="md-nav__link">FileRewind</a>
       
     
@@ -1102,7 +1109,7 @@
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>FileRead(int label, expr? unit, expr? fmt, expr? iomsg, expr? iostat,
     expr? advance, expr? size, expr? id, expr? pos, expr* values,
     stmt? overloaded, bool is_formatted, symbol? nml, expr? rec,
-    expr? pad, expr? decimal)
+    expr? pad, expr? decimal, stmt* body)
 </pre></div>
 </div>
 </section>
@@ -1163,6 +1170,9 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">decimal</span></code></p></td>
 <td><p>the decimal edit mode of the transfer: <code class="docutils literal notranslate"><span class="pre">comma</span></code> reads a comma as the decimal symbol and a semicolon as the list-directed value separator, <code class="docutils literal notranslate"><span class="pre">point</span></code> reads a point. It overrides the mode the unit was connected with, and is unset when the statement names none.</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code></p></td>
+<td><p>the lowered form of <code class="docutils literal notranslate"><span class="pre">values</span></code>: statements that transfer the items in order, each one with a <a class="reference internal" href="../FileReadItem/"><span class="doc std std-doc">FileReadItem</span></a>. Empty until the <code class="docutils literal notranslate"><span class="pre">implied_do_loops</span></code> pass lowers the statement.</p></td>
+</tr>
 </tbody>
 </table>
 </section>
@@ -1179,6 +1189,11 @@ because an item may be an array section, a component or an
 be writable.</p>
 <p>With <code class="docutils literal notranslate"><span class="pre">nml</span></code>, <code class="docutils literal notranslate"><span class="pre">values</span></code> is empty: a namelist read transfers the variables of the
 group, matching them by name in the file.</p>
+<p>The frontend sets <code class="docutils literal notranslate"><span class="pre">values</span></code>. For unformatted and list-directed input, the
+<code class="docutils literal notranslate"><span class="pre">implied_do_loops</span></code> pass moves the items to <code class="docutils literal notranslate"><span class="pre">body</span></code>, and <code class="docutils literal notranslate"><span class="pre">values</span></code> is then empty.
+The statement starts the transfer, executes <code class="docutils literal notranslate"><span class="pre">body</span></code> and ends the transfer. The
+subscripts and bounds of an item can thus use the items before it, and are not
+evaluated after an error.</p>
 </section>
 <section id="examples">
 <h2 id="examples">Examples<a class="headerlink" href="#examples" title="Permalink to this headline">¶</a></h2>
@@ -1207,6 +1222,7 @@ group, matching them by name in the file.</p>
 <span class="w">  </span><span class="ss">:rec</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">  </span><span class="ss">:pad</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">  </span><span class="ss">:decimal</span><span class="w"> </span><span class="nv">nil</span>
+<span class="w">  </span><span class="ss">:body</span><span class="w"> </span><span class="p">[]</span>
 <span class="p">)</span>
 </pre></div>
 </div>
@@ -1411,6 +1427,7 @@ group, matching them by name in the file.</p>
 <span class="w">            </span><span class="ss">:rec</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">            </span><span class="ss">:pad</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">            </span><span class="ss">:decimal</span><span class="w"> </span><span class="nv">nil</span>
+<span class="w">            </span><span class="ss">:body</span><span class="w"> </span><span class="p">[]</span>
 <span class="w">          </span><span class="p">)</span>
 <span class="w">          </span><span class="p">(</span><span class="nf">FileWrite</span>
 <span class="w">            </span><span class="ss">:label</span><span class="w"> </span><span class="mi">-1</span>
@@ -1544,7 +1561,7 @@ group, matching them by name in the file.</p>
 </section>
 <section id="see-also">
 <h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permalink to this headline">¶</a></h2>
-<p><a class="reference internal" href="../FileWrite/"><span class="doc std std-doc">FileWrite</span></a>, <a class="reference internal" href="../FileOpen/"><span class="doc std std-doc">FileOpen</span></a>, <a class="reference internal" href="../../symbol_nodes/Namelist/"><span class="doc std std-doc">Namelist</span></a></p>
+<p><a class="reference internal" href="../FileReadItem/"><span class="doc std std-doc">FileReadItem</span></a>, <a class="reference internal" href="../FileWrite/"><span class="doc std std-doc">FileWrite</span></a>, <a class="reference internal" href="../FileOpen/"><span class="doc std std-doc">FileOpen</span></a>, <a class="reference internal" href="../../symbol_nodes/Namelist/"><span class="doc std std-doc">Namelist</span></a></p>
 </section>
 </section>
 
@@ -1572,12 +1589,12 @@ group, matching them by name in the file.</p>
             </a>
           
           
-            <a href="../FileRewind/" title="FileRewind"
+            <a href="../FileReadItem/" title="FileReadItem"
                class="md-flex md-footer-nav__link md-footer-nav__link--next"
                rel="next">
             <div class="md-flex__cell md-flex__cell--stretch md-footer-nav__title"><span
                 class="md-flex__ellipsis"> <span
-                class="md-footer-nav__direction"> Next </span> FileRewind </span>
+                class="md-footer-nav__direction"> Next </span> FileReadItem </span>
             </div>
             <div class="md-flex__cell md-flex__cell--shrink"><i
                 class="md-icon md-icon--arrow-forward md-footer-nav__button"></i>

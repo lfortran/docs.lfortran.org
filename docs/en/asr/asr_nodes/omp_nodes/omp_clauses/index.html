@@ -637,6 +637,13 @@
     <li class="md-nav__item">
     
     
+      <a href="../OMPOrdered/" class="md-nav__link">OMPOrdered</a>
+      
+    
+    </li>
+    <li class="md-nav__item">
+    
+    
       <a href="../OMPOverwrite/" class="md-nav__link">OMPOverwrite</a>
       
     
@@ -767,6 +774,7 @@
   | OMPNumThreads(expr num_threads)
   | OMPSchedule(schedule_type kind, expr? chunk_size)
   | OMPNowait()
+  | OMPOrdered()
   | OMPNumTeams(expr num_teams)
   | OMPThreadLimit(expr thread_limit)
   | OMPDevice(expr device)
@@ -799,7 +807,7 @@ nothing has to be recovered from a list of expressions later.</p>
 what each thread sees. The rest control how the region runs
 (<a class="reference internal" href="../OMPNumThreads/"><span class="doc std std-doc">OMPNumThreads</span></a>, <a class="reference internal" href="../OMPProcBind/"><span class="doc std std-doc">OMPProcBind</span></a>,
 <a class="reference internal" href="../OMPSchedule/"><span class="doc std std-doc">OMPSchedule</span></a>, <a class="reference internal" href="../OMPCollapse/"><span class="doc std std-doc">OMPCollapse</span></a>, <a class="reference internal" href="../OMPIf/"><span class="doc std std-doc">OMPIf</span></a>,
-<a class="reference internal" href="../OMPNowait/"><span class="doc std std-doc">OMPNowait</span></a>)
+<a class="reference internal" href="../OMPNowait/"><span class="doc std std-doc">OMPNowait</span></a>, <a class="reference internal" href="../OMPOrdered/"><span class="doc std std-doc">OMPOrdered</span></a>)
 or where (<a class="reference internal" href="../OMPDevice/"><span class="doc std std-doc">OMPDevice</span></a>, <a class="reference internal" href="../OMPMap/"><span class="doc std std-doc">OMPMap</span></a>,
 <a class="reference internal" href="../OMPNumTeams/"><span class="doc std std-doc">OMPNumTeams</span></a>, <a class="reference internal" href="../OMPThreadLimit/"><span class="doc std std-doc">OMPThreadLimit</span></a>).
 Two record what the source asserted rather than what it asked to be done:
