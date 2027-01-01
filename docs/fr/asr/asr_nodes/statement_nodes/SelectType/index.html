@@ -1107,8 +1107,8 @@
 <h2 id="declaration">Declaration<a class="headerlink" href="#declaration" title="Lien permanent vers ce titre">¶</a></h2>
 <section id="syntax">
 <h3 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Lien permanent vers ce titre">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SelectType(expr selector, identifier? assoc_name, type_stmt* body,
-    stmt* default)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>SelectType(identifier? name, expr selector, identifier? assoc_name,
+    type_stmt* body, stmt* default)
 </pre></div>
 </div>
 </section>
@@ -1121,16 +1121,19 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">selector</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name</span></code></p></td>
+<td><p>the construct name, or <code class="docutils literal notranslate"><span class="pre">nil</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">selector</span></code></p></td>
 <td><p>the polymorphic object being examined.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">assoc_name</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">assoc_name</span></code></p></td>
 <td><p>the name the selector is known by inside the branches, with the branch’s type; <code class="docutils literal notranslate"><span class="pre">nil</span></code> when the selector is a name already.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">body</span></code></p></td>
 <td><p>the branches, each a <a class="reference internal" href="../../helper_nodes/type_stmt/"><span class="doc std std-doc">type_stmt</span></a>.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
 <td><p>the statements of <code class="docutils literal notranslate"><span class="pre">class</span> <span class="pre">default</span></code>.</p></td>
 </tr>
 </tbody>
@@ -1382,6 +1385,7 @@ extending type can be named there and nowhere else.</p>
 <span class="w">        </span><span class="p">]</span>
 <span class="w">        </span><span class="ss">:body</span><span class="w"> </span><span class="p">[</span>
 <span class="w">          </span><span class="p">(</span><span class="nf">SelectType</span>
+<span class="w">            </span><span class="ss">:name</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">            </span><span class="ss">:selector</span><span class="w"> </span><span class="p">(</span><span class="nf">Var</span>
 <span class="w">              </span><span class="ss">:v</span><span class="w"> </span><span class="p">(</span><span class="nf">SymbolRef</span><span class="w"> </span><span class="mi">4</span><span class="w"> </span><span class="s">"s"</span><span class="p">)</span>
 <span class="w">            </span><span class="p">)</span>
