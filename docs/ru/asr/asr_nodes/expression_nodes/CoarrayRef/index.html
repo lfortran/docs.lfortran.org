@@ -1471,7 +1471,7 @@
 <h2 id="declaration">Declaration<a class="headerlink" href="#declaration" title="Ссылка на этот заголовок">¶</a></h2>
 <section id="syntax">
 <h3 id="syntax">Syntax<a class="headerlink" href="#syntax" title="Ссылка на этот заголовок">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CoarrayRef(expr var, coarray_index* coindices, ttype type, expr? value)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CoarrayRef(expr var, coarray_index* coindices, expr? notify, ttype type, expr? value)
 </pre></div>
 </div>
 </section>
@@ -1490,10 +1490,13 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">coindices</span></code></p></td>
 <td><p>one <a class="reference internal" href="../../helper_nodes/coarray_index/"><span class="doc std std-doc">coarray_index</span></a> per codimension, selecting the image.</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notify</span></code></p></td>
+<td><p>the variable of the <code class="docutils literal notranslate"><span class="pre">NOTIFY=</span></code> in the image selector of the variable of an assignment, a scalar of type <code class="docutils literal notranslate"><span class="pre">notify_type</span></code>; <code class="docutils literal notranslate"><span class="pre">nil</span></code> otherwise.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">type</span></code></p></td>
 <td><p>the type of the expression.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">value</span></code></p></td>
 <td><p>the compile time value of the expression, when the frontend could fold it; <code class="docutils literal notranslate"><span class="pre">nil</span></code> otherwise.</p></td>
 </tr>
 </tbody>
@@ -1530,6 +1533,7 @@ element within one image’s copy.</p>
 <span class="w">      </span><span class="ss">:star</span><span class="w"> </span><span class="ss">:CodimensionExpr</span>
 <span class="w">    </span><span class="p">)</span>
 <span class="w">  </span><span class="p">]</span>
+<span class="w">  </span><span class="ss">:notify</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">  </span><span class="ss">:type</span><span class="w"> </span><span class="p">(</span><span class="nf">Integer</span>
 <span class="w">    </span><span class="ss">:kind</span><span class="w"> </span><span class="mi">4</span>
 <span class="w">  </span><span class="p">)</span>
@@ -1637,6 +1641,7 @@ element within one image’s copy.</p>
 <span class="w">                  </span><span class="ss">:star</span><span class="w"> </span><span class="ss">:CodimensionExpr</span>
 <span class="w">                </span><span class="p">)</span>
 <span class="w">              </span><span class="p">]</span>
+<span class="w">              </span><span class="ss">:notify</span><span class="w"> </span><span class="nv">nil</span>
 <span class="w">              </span><span class="ss">:type</span><span class="w"> </span><span class="p">(</span><span class="nf">Integer</span>
 <span class="w">                </span><span class="ss">:kind</span><span class="w"> </span><span class="mi">4</span>
 <span class="w">              </span><span class="p">)</span>
