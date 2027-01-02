@@ -884,7 +884,7 @@ example <code class="docutils literal notranslate"><span class="pre">pixi</span>
 the source file, such as extra source files and <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> or
 <code class="docutils literal notranslate"><span class="pre">--coarray=false</span></code>, to LFortran. With <code class="docutils literal notranslate"><span class="pre">--coarray=true</span></code> it links Caffeine and
 GASNet and runs the program with <code class="docutils literal notranslate"><span class="pre">gasnetrun_smp</span></code> on <code class="docutils literal notranslate"><span class="pre">-n</span></code> images (default
-<code class="docutils literal notranslate"><span class="pre">$CAF_IMAGES</span></code>, or 2). Without it, or with <code class="docutils literal notranslate"><span class="pre">--coarray=false</span></code>, LFortran compiles
+<code class="docutils literal notranslate"><span class="pre">$CAF_IMAGES</span></code>, or 4). Without it, or with <code class="docutils literal notranslate"><span class="pre">--coarray=false</span></code>, LFortran compiles
 coarrays for a single image and the program runs directly; <code class="docutils literal notranslate"><span class="pre">-n</span></code> must then be</p>
 <ol class="arabic simple">
 <li><p>Executables are written to <code class="docutils literal notranslate"><span class="pre">build/&lt;environment&gt;/caffeine/run</span></code>.</p></li>
@@ -1096,7 +1096,9 @@ Metal and CUDA-on-CPU integration tests validate particular backends and
 platforms. Toolchain/runtime dependencies are not the application catalog.</p>
 <p><code class="docutils literal notranslate"><span class="pre">ci/test_caffeine.sh</span></code> uses Caffeine and its generated <code class="docutils literal notranslate"><span class="pre">run-fpm.sh</span></code> wrapper,
 which selects LFortran and the GASNet runner. Unit tests use four images;
-the PRIF smoke test and integration tests keep their existing image settings.
+the PRIF smoke test keeps its own image setting. Integration tests run on
+<code class="docutils literal notranslate"><span class="pre">$CAF_IMAGES</span></code> images (default 4) unless they register <code class="docutils literal notranslate"><span class="pre">NUM_IMAGES</span></code>, which only
+tests that need a particular image count do.
 The missing-tool installer uses the same <code class="docutils literal notranslate"><span class="pre">fpm=0.12.0</span></code> pin as the application
 harness. A failed installed tool or unit test is an error, not a reason to
 skip coverage or reinstall speculatively.</p>
